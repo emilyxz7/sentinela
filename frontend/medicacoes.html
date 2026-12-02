@@ -1,431 +1,708 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Medicações | Projeto-Sentinela</title>
-    <style>
-     
-        :root {
-            --cor-primaria: #0284c7;
-            --cor-primaria-hover: #0369a1;
-            --cor-fundo: #f4f7fa;
-            --cor-superficie: #ffffff;
-            --cor-texto: #0f172a;
-            --cor-texto-suave: #64748b;
-            --cor-borda: #e2e8f0;
-            --cor-tag-fundo: #e0f2fe;
-            --cor-tag-texto: #0369a1;
-            --cor-destaque-fundo: #f0f9ff;
 
-            --raio-borda: 12px;
-            --sombra-suave: 0 2px 8px rgba(15, 23, 42, 0.04);
-            --sombra-card: 0 8px 20px -6px rgba(2, 132, 199, 0.12);
-            --transicao: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    <style>
+        :root {
+            --azul-escuro: #0f2942;
+            --azul-principal: #0878c9;
+            --azul-hover: #0563a8;
+            --azul-claro: #e8f5ff;
+            --fundo: #f3f7fb;
+            --branco: #ffffff;
+            --texto: #172b4d;
+            --texto-suave: #64748b;
+            --borda: #dce6ef;
+            --sombra: 0 8px 25px rgba(15, 41, 66, 0.07);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
         body {
-            background-color: var(--cor-fundo);
-            color: var(--cor-texto);
-            line-height: 1.6;
+            background: var(--fundo);
+            color: var(--texto);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
         }
 
-        /* =========================================
-           LAYOUT PRINCIPAL
-           ========================================= */
-        .container {
-            width: 100%;
-            max-width: 1020px;
-            margin: 0 auto;
-            padding: 32px 20px;
-            flex: 1;
+        header {
+            background: var(--azul-escuro);
+            color: white;
+            padding: 17px 5%;
+            box-shadow: 0 3px 12px rgba(0,0,0,.12);
         }
 
-        /* =========================================
-           CABEÇALHO DA PÁGINA (.page-title)
-           ========================================= */
-        .page-title {
+        .topo {
+            max-width: 1250px;
+            margin: auto;
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 24px;
-            gap: 16px;
+            align-items: center;
+            gap: 20px;
             flex-wrap: wrap;
         }
 
-        .page-tag {
-            display: inline-block;
-            background-color: var(--cor-tag-fundo);
-            color: var(--cor-tag-texto);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.09em;
-            padding: 4px 11px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-        }
-
-        .page-title h1 {
-            font-size: 1.85rem;
-            font-weight: 700;
-            color: var(--cor-texto);
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-        }
-
-        .page-title p {
-            color: var(--cor-texto-suave);
-            font-size: 0.95rem;
-            margin-top: 4px;
-        }
-
-        /* =========================================
-           BOTÕES (.btn)
-           ========================================= */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px 18px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 9px;
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: var(--transicao);
-        }
-
-        .btn-secondary {
-            background-color: var(--cor-superficie);
-            color: var(--cor-texto);
-            border-color: var(--cor-borda);
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-        }
-
-        .btn-secondary:hover {
-            background-color: #f8fafc;
-            border-color: #cbd5e1;
-            transform: translateY(-1px);
-        }
-
-        .btn-secondary:active {
-            transform: translateY(0);
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 0.84rem;
-        }
-
-        /* =========================================
-           PAINEL E FORMULÁRIO DE BUSCA (.panel)
-           ========================================= */
-        .panel {
-            background-color: var(--cor-superficie);
-            border: 1px solid var(--cor-borda);
-            border-radius: var(--raio-borda);
-            padding: 24px;
-            box-shadow: var(--sombra-suave);
-        }
-
-        .panel-header {
+        .logo {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--cor-borda);
             gap: 12px;
         }
 
-        .panel-header h2 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--cor-texto);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.84rem;
-            font-weight: 600;
-            color: var(--cor-texto-suave);
-            margin-bottom: 6px;
-        }
-
-        input[type="search"] {
-            width: 100%;
-            padding: 12px 16px;
-            font-size: 0.95rem;
-            color: var(--cor-texto);
-            background-color: #f8fafc;
-            border: 1px solid var(--cor-borda);
-            border-radius: 9px;
-            transition: var(--transicao);
-        }
-
-        input[type="search"]::placeholder {
-            color: #94a3b8;
-        }
-
-        input[type="search"]:focus {
-            outline: none;
-            background-color: var(--cor-superficie);
-            border-color: var(--cor-primaria);
-            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
-        }
-
-        /* =========================================
-           LISTA E CARDS DE MEDICAÇÕES (.item-card)
-           ========================================= */
-        #listaMedicacoes {
+        .logo-icone {
+            width: 43px;
+            height: 43px;
+            background: var(--azul-principal);
+            border-radius: 12px;
             display: flex;
-            flex-direction: column;
-            gap: 14px;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .logo h2 {
+            font-size: 19px;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 11px;
+            color: #b9d9f1;
+            margin-top: 3px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e5f3ff;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 9px 12px;
+            border-radius: 7px;
+            transition: .2s;
+        }
+
+        nav a:hover,
+        nav a.ativo {
+            background: var(--azul-principal);
+            color: white;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 35px auto;
+            flex: 1;
+        }
+
+        .titulo-pagina {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .titulo-pagina small {
+            color: var(--azul-principal);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            font-size: 11px;
+        }
+
+        .titulo-pagina h1 {
+            font-size: 29px;
+            margin: 5px 0;
+            color: var(--azul-escuro);
+        }
+
+        .titulo-pagina p {
+            color: var(--texto-suave);
+            font-size: 14px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 9px;
+            padding: 11px 17px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: .2s;
+        }
+
+        .btn-azul {
+            background: var(--azul-principal);
+            color: white;
+        }
+
+        .btn-azul:hover {
+            background: var(--azul-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-voltar {
+            background: white;
+            border: 1px solid var(--borda);
+            color: var(--texto);
+        }
+
+        .btn-voltar:hover {
+            background: var(--azul-claro);
+        }
+
+        .indicadores {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 23px;
+        }
+
+        .indicador {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 13px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--sombra);
+        }
+
+        .indicador-icone {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--azul-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .indicador strong {
+            display: block;
+            font-size: 24px;
+            color: var(--azul-escuro);
+        }
+
+        .indicador span {
+            font-size: 12px;
+            color: var(--texto-suave);
+        }
+
+        .painel {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--sombra);
+        }
+
+        .painel-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 17px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .painel-topo h2 {
+            color: var(--azul-escuro);
+            font-size: 18px;
+        }
+
+        .painel-topo p {
+            color: var(--texto-suave);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .busca {
+            margin-bottom: 22px;
+        }
+
+        .busca label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .campo-busca {
+            position: relative;
+        }
+
+        .campo-busca span {
+            position: absolute;
+            left: 14px;
+            top: 12px;
+            font-size: 17px;
+        }
+
+        .campo-busca input {
+            width: 100%;
+            padding: 13px 15px 13px 43px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            background: #f8fbfe;
+            outline: none;
+            font-size: 14px;
+            color: var(--texto);
+        }
+
+        .campo-busca input:focus {
+            border-color: var(--azul-principal);
+            box-shadow: 0 0 0 3px rgba(8,120,201,.12);
+            background: white;
+        }
+
+        #listaMedicacoes {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .item-card {
-            background-color: #f8fafc;
-            border: 1px solid var(--cor-borda);
-            border-left: 4px solid var(--cor-primaria);
-            border-radius: 10px;
-            padding: 16px 20px;
-            transition: var(--transicao);
+            background: #fbfdff;
+            border: 1px solid var(--borda);
+            border-left: 4px solid var(--azul-principal);
+            border-radius: 11px;
+            padding: 19px;
+            transition: .2s;
+            min-width: 0;
         }
 
         .item-card:hover {
-            background-color: var(--cor-superficie);
-            border-color: #bae6fd;
-            border-left-color: var(--cor-primaria-hover);
-            transform: translateY(-2px);
-            box-shadow: var(--sombra-card);
+            transform: translateY(-3px);
+            box-shadow: var(--sombra);
+            border-color: #b8dcf5;
         }
 
         .item-topo {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            padding-bottom: 8px;
-            border-bottom: 1px dashed var(--cor-borda);
+            align-items: flex-start;
             gap: 10px;
-            flex-wrap: wrap;
+            padding-bottom: 12px;
+            margin-bottom: 13px;
+            border-bottom: 1px solid var(--borda);
         }
 
         .item-topo h3 {
-            font-size: 1.08rem;
-            font-weight: 700;
-            color: var(--cor-primaria-hover);
+            color: var(--azul-escuro);
+            font-size: 16px;
+            overflow-wrap: anywhere;
         }
 
-        .muted {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--cor-texto-suave);
-            background-color: #e2e8f0;
-            padding: 3px 9px;
-            border-radius: 999px;
+        .data-tag {
+            background: var(--azul-claro);
+            color: var(--azul-hover);
+            border-radius: 20px;
+            padding: 5px 9px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .medicacao-destaque {
+            background: var(--azul-claro);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .medicacao-destaque p {
+            color: var(--azul-hover);
+            margin: 0;
         }
 
         .item-card p {
-            font-size: 0.92rem;
-            margin-bottom: 5px;
-            color: var(--cor-texto);
-        }
-
-        .item-card p:last-child {
-            margin-bottom: 0;
+            font-size: 13px;
+            color: var(--texto-suave);
+            margin: 8px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
         .item-card strong {
-            color: #334155;
-            font-weight: 600;
+            color: var(--texto);
         }
 
-        /* =========================================
-           ESTADO VAZIO / CARREGAMENTO (.empty-state)
-           ========================================= */
-        .empty-state {
+        .estado {
+            grid-column: 1 / -1;
             text-align: center;
-            padding: 44px 20px;
-            color: var(--cor-texto-suave);
-            background-color: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: 10px;
+            padding: 45px 20px;
+            border: 1px dashed #cbd9e5;
+            border-radius: 12px;
+            background: #f8fbfe;
         }
 
-        .empty-icon {
-            font-size: 2.2rem;
-            margin-bottom: 8px;
-            line-height: 1;
+        .estado .icone {
+            font-size: 35px;
+            margin-bottom: 12px;
         }
 
-        .empty-state p {
-            font-size: 0.94rem;
-            font-weight: 500;
+        .estado h3 {
+            color: var(--azul-escuro);
+            font-size: 16px;
+            margin-bottom: 5px;
         }
 
-        /* =========================================
-           HEADER E FOOTER DINÂMICOS (app.js)
-           ========================================= */
-        #topbar {
-            background-color: var(--cor-superficie);
-            border-bottom: 1px solid var(--cor-borda);
-            padding: 14px 20px;
+        .estado p {
+            color: var(--texto-suave);
+            font-size: 13px;
         }
 
-        #rodape {
-            background-color: var(--cor-superficie);
-            border-top: 1px solid var(--cor-borda);
+        .erro {
+            color: #dc2626 !important;
+        }
+
+        footer {
+            background: var(--azul-escuro);
+            color: #c4d8e9;
             text-align: center;
-            padding: 16px 20px;
-            font-size: 0.85rem;
-            color: var(--cor-texto-suave);
-            margin-top: auto;
+            padding: 17px;
+            font-size: 12px;
+            margin-top: 40px;
         }
 
-        /* =========================================
-           RESPONSIVIDADE (CELULARES)
-           ========================================= */
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px 14px;
+        @media (max-width: 750px) {
+            .indicadores,
+            #listaMedicacoes {
+                grid-template-columns: 1fr;
             }
 
-            .page-title {
-                flex-direction: column;
+            .titulo-pagina h1 {
+                font-size: 24px;
+            }
+
+            .painel {
+                padding: 17px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .topo {
                 align-items: flex-start;
             }
 
-            .panel {
-                padding: 16px;
+            nav {
+                width: 100%;
+            }
+
+            nav a {
+                padding: 8px;
+                font-size: 11px;
             }
 
             .item-topo {
                 flex-direction: column;
-                align-items: flex-start;
             }
         }
     </style>
 </head>
+
 <body>
 
-<header id="topbar"></header>
+<header>
+    <div class="topo">
+        <div class="logo">
+            <div class="logo-icone">🏥</div>
+            <div>
+                <h2>Projeto-Sentinela</h2>
+                <span>Sistema de Gestão em Saúde</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="atendimento.html">Atendimento</a>
+            <a href="triagem.html">Triagem</a>
+            <a href="medico.html">Médico</a>
+            <a href="medicacoes.html" class="ativo">Medicações</a>
+            <a href="alta.html">Alta Médica</a>
+            <a href="tv.html" target="_blank">Painel TV</a>
+        </nav>
+    </div>
+</header>
 
 <main class="container">
 
-    <section class="page-title">
+    <section class="titulo-pagina">
         <div>
-            <span class="page-tag">PRESCRIÇÕES</span>
+            <small>GESTÃO DE SAÚDE</small>
             <h1>Medicações prescritas</h1>
-            <p>Consulte as medicações registradas nas consultas.</p>
+            <p>Consulte as medicações registradas durante os atendimentos médicos.</p>
         </div>
 
-        <a href="inicio.html" class="btn btn-secondary">← Início</a>
+        <a href="index.html" class="btn btn-voltar">← Voltar ao início</a>
     </section>
 
-    <section class="panel">
-        <div class="panel-header">
-            <h2>Lista de prescrições</h2>
-            <button type="button" class="btn btn-secondary btn-sm" id="btnAtualizar">
-                Atualizar
+    <section class="indicadores">
+        <div class="indicador">
+            <div class="indicador-icone">💊</div>
+            <div>
+                <strong id="totalPrescricoes">0</strong>
+                <span>Prescrições registradas</span>
+            </div>
+        </div>
+
+        <div class="indicador">
+            <div class="indicador-icone">👥</div>
+            <div>
+                <strong id="totalPacientes">0</strong>
+                <span>Pacientes com prescrição</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="painel">
+
+        <div class="painel-topo">
+            <div>
+                <h2>📋 Histórico de prescrições</h2>
+                <p>Lista de medicamentos registrados nas consultas.</p>
+            </div>
+
+            <button type="button" class="btn btn-azul" id="btnAtualizar">
+                ↻ Atualizar lista
             </button>
         </div>
 
-        <div class="form-group">
+        <div class="busca">
             <label for="busca">Buscar por paciente ou medicação</label>
-            <input type="search" id="busca" placeholder="🔍 Digite para filtrar..." autocomplete="off">
+
+            <div class="campo-busca">
+                <span>🔍</span>
+                <input
+                    type="search"
+                    id="busca"
+                    placeholder="Digite o nome do paciente ou medicamento..."
+                    autocomplete="off"
+                >
+            </div>
         </div>
 
         <div id="listaMedicacoes" aria-live="polite"></div>
+
     </section>
 
 </main>
 
-<footer id="rodape"></footer>
+<footer>
+    Projeto-Sentinela © 2026 — Sistema de Gestão e Atendimento em Saúde
+</footer>
 
 <script src="js/app.js"></script>
+
 <script>
-Sentinela.montarLayout("medicacoes");
+(function () {
+    const lista = document.getElementById("listaMedicacoes");
+    const busca = document.getElementById("busca");
+    const botao = document.getElementById("btnAtualizar");
 
-const esc = Sentinela.esc;
-const lista = document.getElementById("listaMedicacoes");
-const busca = document.getElementById("busca");
+    const totalPrescricoes = document.getElementById("totalPrescricoes");
+    const totalPacientes = document.getElementById("totalPacientes");
 
-let prescricoes = [];
+    let prescricoes = [];
 
-function estadoVazio(icone, texto) {
-    return '<div class="empty-state"><div class="empty-icon">' + icone +
-           "</div><p>" + esc(texto) + "</p></div>";
-}
+    function escapar(valor) {
+        if (window.Sentinela && typeof Sentinela.esc === "function") {
+            return Sentinela.esc(valor == null ? "" : String(valor));
+        }
 
-function renderizar() {
-    const termo = busca.value.trim().toLowerCase();
-
-    const filtradas = prescricoes.filter(function (c) {
-        return !termo ||
-            String(c.paciente || "").toLowerCase().indexOf(termo) !== -1 ||
-            String(c.medicacao || "").toLowerCase().indexOf(termo) !== -1;
-    });
-
-    if (!prescricoes.length) {
-        lista.innerHTML = estadoVazio("💊", "Nenhuma medicação prescrita.");
-        return;
+        return String(valor == null ? "" : valor).replace(/[&<>"']/g, function (c) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[c];
+        });
     }
 
-    if (!filtradas.length) {
-        lista.innerHTML = estadoVazio("🔍", "Nenhum resultado para essa busca.");
-        return;
+    function mostrarEstado(icone, titulo, mensagem, classe) {
+        lista.innerHTML =
+            '<div class="estado">' +
+                '<div class="icone">' + icone + '</div>' +
+                '<h3>' + escapar(titulo) + '</h3>' +
+                '<p class="' + (classe || "") + '">' + escapar(mensagem) + '</p>' +
+            '</div>';
     }
 
-    // Todo texto vem do servidor, então é escapado com esc().
-    lista.innerHTML = filtradas.map(function (c) {
-        const data = c.criadoEm ? Sentinela.formatarData(c.criadoEm) : "";
+    function formatarData(valor) {
+        if (!valor) return "";
 
-        return '<article class="item-card">' +
-            '<div class="item-topo">' +
-                "<h3>" + esc(c.paciente) + "</h3>" +
-                (data ? '<span class="muted">' + esc(data) + "</span>" : "") +
-            "</div>" +
-            "<p><strong>Medicação:</strong> " + esc(c.medicacao) + "</p>" +
-            "<p><strong>Diagnóstico:</strong> " + esc(c.diagnostico) + "</p>" +
-            "<p><strong>Observações:</strong> " + esc(c.obs || "Nenhuma") + "</p>" +
-        "</article>";
-    }).join("");
-}
+        if (window.Sentinela && typeof Sentinela.formatarData === "function") {
+            return Sentinela.formatarData(valor);
+        }
 
-async function carregarMedicacoesPrescritas() {
-    lista.innerHTML = estadoVazio("⏳", "Carregando...");
+        const data = new Date(valor);
 
-    try {
-        const dados = await Sentinela.api("/medicacoes");
-        prescricoes = Array.isArray(dados) ? dados : [];
-        renderizar();
-    } catch (erro) {
-        lista.innerHTML = estadoVazio("❌", erro.message || "Não foi possível carregar as medicações.");
+        if (Number.isNaN(data.getTime())) return "";
+
+        return data.toLocaleString("pt-BR");
     }
-}
 
-busca.addEventListener("input", renderizar);
-document.getElementById("btnAtualizar").addEventListener("click", carregarMedicacoesPrescritas);
+    function atualizarIndicadores() {
+        totalPrescricoes.textContent = prescricoes.length;
 
-carregarMedicacoesPrescritas();
+        const pacientes = new Set(
+            prescricoes
+                .map(function (item) {
+                    return String(item.paciente || "").trim().toLowerCase();
+                })
+                .filter(Boolean)
+        );
+
+        totalPacientes.textContent = pacientes.size;
+    }
+
+    function renderizar() {
+        const termo = busca.value.trim().toLowerCase();
+
+        const filtradas = prescricoes.filter(function (item) {
+            return (
+                String(item.paciente || "").toLowerCase().includes(termo) ||
+                String(item.medicacao || "").toLowerCase().includes(termo) ||
+                String(item.diagnostico || "").toLowerCase().includes(termo)
+            );
+        });
+
+        if (prescricoes.length === 0) {
+            mostrarEstado(
+                "💊",
+                "Nenhuma medicação prescrita",
+                "As prescrições registradas nas consultas aparecerão aqui."
+            );
+            return;
+        }
+
+        if (filtradas.length === 0) {
+            mostrarEstado(
+                "🔍",
+                "Nenhum resultado encontrado",
+                "Tente pesquisar com outro nome de paciente ou medicamento."
+            );
+            return;
+        }
+
+        lista.innerHTML = filtradas.map(function (item) {
+            const paciente = escapar(item.paciente || "Paciente não informado");
+            const medicacao = escapar(item.medicacao || "Não informada");
+            const diagnostico = escapar(item.diagnostico || "Não informado");
+            const observacao = escapar(item.obs || "Nenhuma observação.");
+            const data = formatarData(item.criadoEm || item.createdAt);
+
+            return `
+                <article class="item-card">
+                    <div class="item-topo">
+                        <h3>👤 ${paciente}</h3>
+                        ${data ? `<span class="data-tag">${escapar(data)}</span>` : ""}
+                    </div>
+
+                    <div class="medicacao-destaque">
+                        <p><strong>💊 Medicação:</strong> ${medicacao}</p>
+                    </div>
+
+                    <p><strong>Diagnóstico:</strong> ${diagnostico}</p>
+                    <p><strong>Observações:</strong> ${observacao}</p>
+                </article>
+            `;
+        }).join("");
+    }
+
+    async function carregarMedicacoesPrescritas() {
+        botao.disabled = true;
+        botao.textContent = "Carregando...";
+
+        mostrarEstado(
+            "⏳",
+            "Carregando prescrições",
+            "Buscando informações no sistema..."
+        );
+
+        try {
+            let dados;
+
+            if (window.Sentinela && typeof Sentinela.api === "function") {
+                dados = await Sentinela.api("/medicacoes");
+            } else {
+                const resposta = await fetch("/medicacoes", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: {
+                        "Accept": "application/json"
+                    },
+                    cache: "no-store"
+                });
+
+                if (!resposta.ok) {
+                    if (resposta.status === 401) {
+                        throw new Error("Sua sessão expirou. Entre novamente no sistema.");
+                    }
+
+                    if (resposta.status === 403) {
+                        throw new Error("Você não tem permissão para acessar esta página.");
+                    }
+
+                    throw new Error("Erro ao consultar as medicações. Código: " + resposta.status);
+                }
+
+                dados = await resposta.json();
+            }
+
+            prescricoes = Array.isArray(dados) ? dados : [];
+
+            atualizarIndicadores();
+            renderizar();
+
+        } catch (erro) {
+            console.error("Erro ao carregar medicações:", erro);
+
+            mostrarEstado(
+                "❌",
+                "Não foi possível carregar",
+                erro.message || "Verifique sua conexão e tente novamente.",
+                "erro"
+            );
+
+        } finally {
+            botao.disabled = false;
+            botao.textContent = "↻ Atualizar lista";
+        }
+    }
+
+    busca.addEventListener("input", renderizar);
+    botao.addEventListener("click", carregarMedicacoesPrescritas);
+
+    carregarMedicacoesPrescritas();
+})();
 </script>
 
 </body>
