@@ -1,431 +1,965 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Medicações | Projeto-Sentinela</title>
-    <style>
-     
-        :root {
-            --cor-primaria: #0284c7;
-            --cor-primaria-hover: #0369a1;
-            --cor-fundo: #f4f7fa;
-            --cor-superficie: #ffffff;
-            --cor-texto: #0f172a;
-            --cor-texto-suave: #64748b;
-            --cor-borda: #e2e8f0;
-            --cor-tag-fundo: #e0f2fe;
-            --cor-tag-texto: #0369a1;
-            --cor-destaque-fundo: #f0f9ff;
+    <title>Painel Médico | Projeto-Sentinela</title>
 
-            --raio-borda: 12px;
-            --sombra-suave: 0 2px 8px rgba(15, 23, 42, 0.04);
-            --sombra-card: 0 8px 20px -6px rgba(2, 132, 199, 0.12);
-            --transicao: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    <style>
+        :root {
+            --azul-escuro: #0f2942;
+            --azul-principal: #0878c9;
+            --azul-hover: #0563a8;
+            --azul-claro: #e8f5ff;
+            --fundo: #f3f7fb;
+            --branco: #ffffff;
+            --texto: #172b4d;
+            --texto-suave: #64748b;
+            --borda: #dce6ef;
+            --verde: #15803d;
+            --amarelo: #b45309;
+            --vermelho: #dc2626;
+            --sombra: 0 8px 25px rgba(15, 41, 66, 0.07);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
         body {
-            background-color: var(--cor-fundo);
-            color: var(--cor-texto);
-            line-height: 1.6;
+            background: var(--fundo);
+            color: var(--texto);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
         }
 
-        /* =========================================
-           LAYOUT PRINCIPAL
-           ========================================= */
-        .container {
-            width: 100%;
-            max-width: 1020px;
-            margin: 0 auto;
-            padding: 32px 20px;
-            flex: 1;
+        header {
+            background: var(--azul-escuro);
+            color: white;
+            padding: 17px 5%;
+            box-shadow: 0 3px 12px rgba(0,0,0,.12);
         }
 
-        /* =========================================
-           CABEÇALHO DA PÁGINA (.page-title)
-           ========================================= */
-        .page-title {
+        .topo {
+            max-width: 1300px;
+            margin: auto;
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 24px;
-            gap: 16px;
+            align-items: center;
+            gap: 20px;
             flex-wrap: wrap;
         }
 
-        .page-tag {
-            display: inline-block;
-            background-color: var(--cor-tag-fundo);
-            color: var(--cor-tag-texto);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.09em;
-            padding: 4px 11px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-        }
-
-        .page-title h1 {
-            font-size: 1.85rem;
-            font-weight: 700;
-            color: var(--cor-texto);
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-        }
-
-        .page-title p {
-            color: var(--cor-texto-suave);
-            font-size: 0.95rem;
-            margin-top: 4px;
-        }
-
-        /* =========================================
-           BOTÕES (.btn)
-           ========================================= */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px 18px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 9px;
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: var(--transicao);
-        }
-
-        .btn-secondary {
-            background-color: var(--cor-superficie);
-            color: var(--cor-texto);
-            border-color: var(--cor-borda);
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-        }
-
-        .btn-secondary:hover {
-            background-color: #f8fafc;
-            border-color: #cbd5e1;
-            transform: translateY(-1px);
-        }
-
-        .btn-secondary:active {
-            transform: translateY(0);
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 0.84rem;
-        }
-
-        /* =========================================
-           PAINEL E FORMULÁRIO DE BUSCA (.panel)
-           ========================================= */
-        .panel {
-            background-color: var(--cor-superficie);
-            border: 1px solid var(--cor-borda);
-            border-radius: var(--raio-borda);
-            padding: 24px;
-            box-shadow: var(--sombra-suave);
-        }
-
-        .panel-header {
+        .logo {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--cor-borda);
             gap: 12px;
         }
 
-        .panel-header h2 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--cor-texto);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.84rem;
-            font-weight: 600;
-            color: var(--cor-texto-suave);
-            margin-bottom: 6px;
-        }
-
-        input[type="search"] {
-            width: 100%;
-            padding: 12px 16px;
-            font-size: 0.95rem;
-            color: var(--cor-texto);
-            background-color: #f8fafc;
-            border: 1px solid var(--cor-borda);
-            border-radius: 9px;
-            transition: var(--transicao);
-        }
-
-        input[type="search"]::placeholder {
-            color: #94a3b8;
-        }
-
-        input[type="search"]:focus {
-            outline: none;
-            background-color: var(--cor-superficie);
-            border-color: var(--cor-primaria);
-            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
-        }
-
-        /* =========================================
-           LISTA E CARDS DE MEDICAÇÕES (.item-card)
-           ========================================= */
-        #listaMedicacoes {
+        .logo-icone {
+            width: 43px;
+            height: 43px;
+            background: var(--azul-principal);
+            border-radius: 12px;
             display: flex;
-            flex-direction: column;
-            gap: 14px;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
         }
 
-        .item-card {
-            background-color: #f8fafc;
-            border: 1px solid var(--cor-borda);
-            border-left: 4px solid var(--cor-primaria);
-            border-radius: 10px;
-            padding: 16px 20px;
-            transition: var(--transicao);
+        .logo h2 {
+            font-size: 19px;
         }
 
-        .item-card:hover {
-            background-color: var(--cor-superficie);
-            border-color: #bae6fd;
-            border-left-color: var(--cor-primaria-hover);
-            transform: translateY(-2px);
-            box-shadow: var(--sombra-card);
+        .logo span {
+            display: block;
+            font-size: 11px;
+            color: #b9d9f1;
+            margin-top: 3px;
         }
 
-        .item-topo {
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e5f3ff;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 9px 12px;
+            border-radius: 7px;
+            transition: .2s;
+        }
+
+        nav a:hover,
+        nav a.ativo {
+            background: var(--azul-principal);
+            color: white;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 35px auto;
+            flex: 1;
+        }
+
+        .titulo-pagina {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
-            padding-bottom: 8px;
-            border-bottom: 1px dashed var(--cor-borda);
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .titulo-pagina small {
+            color: var(--azul-principal);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            font-size: 11px;
+        }
+
+        .titulo-pagina h1 {
+            font-size: 29px;
+            margin: 5px 0;
+            color: var(--azul-escuro);
+        }
+
+        .titulo-pagina p {
+            color: var(--texto-suave);
+            font-size: 14px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 9px;
+            padding: 11px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: .2s;
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-azul {
+            background: var(--azul-principal);
+            color: white;
+        }
+
+        .btn-azul:hover {
+            background: var(--azul-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-claro {
+            background: white;
+            border: 1px solid var(--borda);
+            color: var(--texto);
+        }
+
+        .btn-claro:hover {
+            background: var(--azul-claro);
+        }
+
+        .btn-verde {
+            background: #15803d;
+            color: white;
+        }
+
+        .btn-verde:hover {
+            background: #166534;
+        }
+
+        .indicadores {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 24px;
+        }
+
+        .indicador {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 13px;
+            padding: 19px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--sombra);
+        }
+
+        .indicador-icone {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--azul-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .indicador strong {
+            display: block;
+            font-size: 25px;
+            color: var(--azul-escuro);
+        }
+
+        .indicador span {
+            font-size: 12px;
+            color: var(--texto-suave);
+        }
+
+        .painel {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--sombra);
+        }
+
+        .painel-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 17px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .painel-topo h2 {
+            color: var(--azul-escuro);
+            font-size: 18px;
+        }
+
+        .painel-topo p {
+            color: var(--texto-suave);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .configuracao {
+            display: flex;
+            align-items: center;
             gap: 10px;
             flex-wrap: wrap;
         }
 
-        .item-topo h3 {
-            font-size: 1.08rem;
+        .configuracao label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .configuracao input {
+            width: 100px;
+            padding: 10px;
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .configuracao input:focus {
+            border-color: var(--azul-principal);
+        }
+
+        .busca {
+            margin-bottom: 20px;
+        }
+
+        .busca input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            background: #f8fbfe;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .busca input:focus {
+            border-color: var(--azul-principal);
+            box-shadow: 0 0 0 3px rgba(8,120,201,.12);
+            background: white;
+        }
+
+        #listaPacientes {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .paciente-card {
+            background: #fbfdff;
+            border: 1px solid var(--borda);
+            border-left: 4px solid var(--azul-principal);
+            border-radius: 12px;
+            padding: 19px;
+            transition: .2s;
+            min-width: 0;
+        }
+
+        .paciente-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra);
+            border-color: #b8dcf5;
+        }
+
+        .paciente-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 13px;
+            margin-bottom: 13px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .paciente-topo h3 {
+            font-size: 17px;
+            color: var(--azul-escuro);
+            overflow-wrap: anywhere;
+        }
+
+        .paciente-topo small {
+            display: block;
+            color: var(--texto-suave);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .risco {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 5px 9px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .risco-verde {
+            background: #dcfce7;
+            color: var(--verde);
+        }
+
+        .risco-amarelo {
+            background: #fef3c7;
+            color: var(--amarelo);
+        }
+
+        .risco-vermelho {
+            background: #fee2e2;
+            color: var(--vermelho);
+        }
+
+        .info-paciente {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+            margin-bottom: 15px;
+        }
+
+        .info-box {
+            background: #f1f6fb;
+            border-radius: 8px;
+            padding: 10px;
+            min-width: 0;
+        }
+
+        .info-box span {
+            display: block;
+            font-size: 10px;
+            color: var(--texto-suave);
             font-weight: 700;
-            color: var(--cor-primaria-hover);
+            text-transform: uppercase;
+            margin-bottom: 4px;
         }
 
-        .muted {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--cor-texto-suave);
-            background-color: #e2e8f0;
-            padding: 3px 9px;
-            border-radius: 999px;
+        .info-box strong {
+            font-size: 13px;
+            color: var(--texto);
+            overflow-wrap: anywhere;
         }
 
-        .item-card p {
-            font-size: 0.92rem;
+        .detalhes {
+            border-top: 1px dashed var(--borda);
+            padding-top: 12px;
+            margin-top: 10px;
+        }
+
+        .detalhes p {
+            font-size: 13px;
+            color: var(--texto-suave);
+            margin: 7px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .detalhes strong {
+            color: var(--texto);
+        }
+
+        .acoes {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 17px;
+        }
+
+        .acoes .btn {
+            flex: 1;
+        }
+
+        .estado {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 45px 20px;
+            border: 1px dashed #cbd9e5;
+            border-radius: 12px;
+            background: #f8fbfe;
+        }
+
+        .estado .icone {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .estado h3 {
+            color: var(--azul-escuro);
+            font-size: 16px;
             margin-bottom: 5px;
-            color: var(--cor-texto);
         }
 
-        .item-card p:last-child {
-            margin-bottom: 0;
+        .estado p {
+            color: var(--texto-suave);
+            font-size: 13px;
         }
 
-        .item-card strong {
-            color: #334155;
-            font-weight: 600;
+        .mensagem {
+            display: none;
+            margin-bottom: 18px;
+            padding: 13px 15px;
+            border-radius: 9px;
+            font-size: 13px;
         }
 
-        /* =========================================
-           ESTADO VAZIO / CARREGAMENTO (.empty-state)
-           ========================================= */
-        .empty-state {
+        .mensagem.sucesso {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .mensagem.erro {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        footer {
+            background: var(--azul-escuro);
+            color: #c4d8e9;
             text-align: center;
-            padding: 44px 20px;
-            color: var(--cor-texto-suave);
-            background-color: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: 10px;
+            padding: 17px;
+            font-size: 12px;
+            margin-top: 40px;
         }
 
-        .empty-icon {
-            font-size: 2.2rem;
-            margin-bottom: 8px;
-            line-height: 1;
-        }
-
-        .empty-state p {
-            font-size: 0.94rem;
-            font-weight: 500;
-        }
-
-        /* =========================================
-           HEADER E FOOTER DINÂMICOS (app.js)
-           ========================================= */
-        #topbar {
-            background-color: var(--cor-superficie);
-            border-bottom: 1px solid var(--cor-borda);
-            padding: 14px 20px;
-        }
-
-        #rodape {
-            background-color: var(--cor-superficie);
-            border-top: 1px solid var(--cor-borda);
-            text-align: center;
-            padding: 16px 20px;
-            font-size: 0.85rem;
-            color: var(--cor-texto-suave);
-            margin-top: auto;
-        }
-
-        /* =========================================
-           RESPONSIVIDADE (CELULARES)
-           ========================================= */
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px 14px;
+        @media (max-width: 850px) {
+            .indicadores {
+                grid-template-columns: 1fr;
             }
 
-            .page-title {
-                flex-direction: column;
-                align-items: flex-start;
+            #listaPacientes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .titulo-pagina h1 {
+                font-size: 24px;
             }
 
-            .panel {
+            .painel {
                 padding: 16px;
             }
 
-            .item-topo {
+            .paciente-topo {
                 flex-direction: column;
-                align-items: flex-start;
+            }
+
+            .info-paciente {
+                grid-template-columns: 1fr;
+            }
+
+            .acoes {
+                flex-direction: column;
             }
         }
     </style>
 </head>
+
 <body>
 
-<header id="topbar"></header>
+<header>
+    <div class="topo">
+        <div class="logo">
+            <div class="logo-icone">🏥</div>
+            <div>
+                <h2>Projeto-Sentinela</h2>
+                <span>Sistema de Gestão em Saúde</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="atendimento.html">Atendimento</a>
+            <a href="triagem.html">Triagem</a>
+            <a href="medico.html" class="ativo">Médico</a>
+            <a href="medicacoes.html">Medicações</a>
+            <a href="alta.html">Alta Médica</a>
+            <a href="tv.html" target="_blank">Painel TV</a>
+        </nav>
+    </div>
+</header>
 
 <main class="container">
 
-    <section class="page-title">
+    <section class="titulo-pagina">
         <div>
-            <span class="page-tag">PRESCRIÇÕES</span>
-            <h1>Medicações prescritas</h1>
-            <p>Consulte as medicações registradas nas consultas.</p>
+            <small>ÁREA MÉDICA</small>
+            <h1>Painel Médico</h1>
+            <p>Gerencie os pacientes encaminhados para atendimento médico.</p>
         </div>
 
-        <a href="inicio.html" class="btn btn-secondary">← Início</a>
+        <a href="tv.html" target="_blank" class="btn btn-azul">
+            📺 Abrir painel de chamada
+        </a>
     </section>
 
-    <section class="panel">
-        <div class="panel-header">
-            <h2>Lista de prescrições</h2>
-            <button type="button" class="btn btn-secondary btn-sm" id="btnAtualizar">
-                Atualizar
-            </button>
+    <section class="indicadores">
+        <div class="indicador">
+            <div class="indicador-icone">👥</div>
+            <div>
+                <strong id="totalPacientes">0</strong>
+                <span>Pacientes aguardando</span>
+            </div>
         </div>
 
-        <div class="form-group">
-            <label for="busca">Buscar por paciente ou medicação</label>
-            <input type="search" id="busca" placeholder="🔍 Digite para filtrar..." autocomplete="off">
+        <div class="indicador">
+            <div class="indicador-icone">🔴</div>
+            <div>
+                <strong id="totalUrgentes">0</strong>
+                <span>Classificação de alto risco</span>
+            </div>
         </div>
 
-        <div id="listaMedicacoes" aria-live="polite"></div>
+        <div class="indicador">
+            <div class="indicador-icone">🩺</div>
+            <div>
+                <strong id="totalExibidos">0</strong>
+                <span>Pacientes na lista</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="painel">
+
+        <div class="painel-topo">
+            <div>
+                <h2>📋 Pacientes aguardando atendimento</h2>
+                <p>Consulte os dados registrados pela equipe de triagem.</p>
+            </div>
+
+            <div class="configuracao">
+                <label for="consultorio">Consultório:</label>
+                <input
+                    type="text"
+                    id="consultorio"
+                    value="01"
+                    maxlength="4"
+                    aria-label="Número do consultório"
+                >
+
+                <button type="button" class="btn btn-azul" id="btnAtualizar">
+                    ↻ Atualizar
+                </button>
+            </div>
+        </div>
+
+        <div id="mensagem" class="mensagem" role="status"></div>
+
+        <div class="busca">
+            <input
+                type="search"
+                id="busca"
+                placeholder="🔍 Buscar paciente pelo nome..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div id="listaPacientes" aria-live="polite">
+            <div class="estado">
+                <div class="icone">⏳</div>
+                <h3>Carregando pacientes</h3>
+                <p>Aguarde enquanto buscamos os atendimentos.</p>
+            </div>
+        </div>
+
     </section>
 
 </main>
 
-<footer id="rodape"></footer>
+<footer>
+    Projeto-Sentinela © 2026 — Sistema de Gestão e Atendimento em Saúde
+</footer>
 
 <script src="js/app.js"></script>
+
 <script>
-Sentinela.montarLayout("medicacoes");
+(function () {
+    const lista = document.getElementById("listaPacientes");
+    const busca = document.getElementById("busca");
+    const botaoAtualizar = document.getElementById("btnAtualizar");
+    const consultorio = document.getElementById("consultorio");
+    const mensagem = document.getElementById("mensagem");
 
-const esc = Sentinela.esc;
-const lista = document.getElementById("listaMedicacoes");
-const busca = document.getElementById("busca");
+    const totalPacientes = document.getElementById("totalPacientes");
+    const totalUrgentes = document.getElementById("totalUrgentes");
+    const totalExibidos = document.getElementById("totalExibidos");
 
-let prescricoes = [];
+    let pacientes = [];
 
-function estadoVazio(icone, texto) {
-    return '<div class="empty-state"><div class="empty-icon">' + icone +
-           "</div><p>" + esc(texto) + "</p></div>";
-}
+    function escapar(valor) {
+        if (window.Sentinela && typeof Sentinela.esc === "function") {
+            return Sentinela.esc(valor == null ? "" : String(valor));
+        }
 
-function renderizar() {
-    const termo = busca.value.trim().toLowerCase();
+        return String(valor == null ? "" : valor).replace(/[&<>"']/g, function (c) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[c];
+        });
+    }
 
-    const filtradas = prescricoes.filter(function (c) {
-        return !termo ||
-            String(c.paciente || "").toLowerCase().indexOf(termo) !== -1 ||
-            String(c.medicacao || "").toLowerCase().indexOf(termo) !== -1;
+    function mostrarMensagem(texto, tipo) {
+        mensagem.textContent = texto;
+        mensagem.className = "mensagem " + tipo;
+
+        if (tipo === "sucesso") {
+            setTimeout(function () {
+                mensagem.className = "mensagem";
+                mensagem.textContent = "";
+            }, 4000);
+        }
+    }
+
+    function mostrarEstado(icone, titulo, texto) {
+        lista.innerHTML =
+            '<div class="estado">' +
+                '<div class="icone">' + icone + '</div>' +
+                '<h3>' + escapar(titulo) + '</h3>' +
+                '<p>' + escapar(texto) + '</p>' +
+            '</div>';
+    }
+
+    function classeRisco(risco) {
+        const valor = String(risco || "").toLowerCase();
+
+        if (
+            valor.includes("vermelho") ||
+            valor.includes("alto") ||
+            valor.includes("urgente")
+        ) {
+            return {
+                classe: "risco-vermelho",
+                texto: "ALTO RISCO"
+            };
+        }
+
+        if (
+            valor.includes("amarelo") ||
+            valor.includes("medio") ||
+            valor.includes("médio")
+        ) {
+            return {
+                classe: "risco-amarelo",
+                texto: "RISCO MODERADO"
+            };
+        }
+
+        return {
+            classe: "risco-verde",
+            texto: "BAIXO RISCO"
+        };
+    }
+
+    function atualizarIndicadores(exibidos) {
+        totalPacientes.textContent = pacientes.length;
+
+        totalUrgentes.textContent = pacientes.filter(function (p) {
+            return classeRisco(p.risco).classe === "risco-vermelho";
+        }).length;
+
+        totalExibidos.textContent = exibidos;
+    }
+
+    function renderizar() {
+        const termo = busca.value.trim().toLowerCase();
+
+        const filtrados = pacientes.filter(function (p) {
+            return String(p.nome || p.paciente || "")
+                .toLowerCase()
+                .includes(termo);
+        });
+
+        atualizarIndicadores(filtrados.length);
+
+        if (!pacientes.length) {
+            mostrarEstado(
+                "🩺",
+                "Nenhum paciente aguardando",
+                "Quando a triagem encaminhar pacientes, eles aparecerão aqui."
+            );
+            return;
+        }
+
+        if (!filtrados.length) {
+            mostrarEstado(
+                "🔍",
+                "Nenhum resultado encontrado",
+                "Tente pesquisar usando outro nome."
+            );
+            return;
+        }
+
+        lista.innerHTML = filtrados.map(function (p) {
+            const nome = escapar(p.nome || p.paciente || "Paciente sem nome");
+            const sintoma = escapar(p.sintoma || p.sintomas || "Não informado");
+            const temperatura = escapar(
+                p.temperatura != null ? p.temperatura :
+                (p.temp != null ? p.temp : "Não informada")
+            );
+            const alergia = escapar(p.alergia || "Não informada");
+            const observacao = escapar(p.observacao || p.obs || "Nenhuma observação");
+            const risco = classeRisco(p.risco);
+
+            const id = escapar(p.id != null ? p.id :
+                (p.pacienteId != null ? p.pacienteId : ""));
+
+            return `
+                <article class="paciente-card">
+                    <div class="paciente-topo">
+                        <div>
+                            <h3>👤 ${nome}</h3>
+                            <small>Identificação: ${id || "Não informada"}</small>
+                        </div>
+
+                        <span class="risco ${risco.classe}">
+                            ${risco.texto}
+                        </span>
+                    </div>
+
+                    <div class="info-paciente">
+                        <div class="info-box">
+                            <span>🌡️ Temperatura</span>
+                            <strong>${temperatura}</strong>
+                        </div>
+
+                        <div class="info-box">
+                            <span>⚠️ Alergias</span>
+                            <strong>${alergia}</strong>
+                        </div>
+                    </div>
+
+                    <div class="detalhes">
+                        <p><strong>Sintomas:</strong> ${sintoma}</p>
+                        <p><strong>Observações:</strong> ${observacao}</p>
+                    </div>
+
+                    <div class="acoes">
+                        <button
+                            type="button"
+                            class="btn btn-azul"
+                            data-acao="atender"
+                            data-id="${id}"
+                        >
+                            🩺 Atender
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-verde"
+                            data-acao="chamar"
+                            data-id="${id}"
+                            data-nome="${nome}"
+                        >
+                            📺 Chamar na TV
+                        </button>
+                    </div>
+                </article>
+            `;
+        }).join("");
+    }
+
+    async function api(url, opcoes) {
+        if (window.Sentinela && typeof Sentinela.api === "function") {
+            return Sentinela.api(url, opcoes || {});
+        }
+
+        const resposta = await fetch(url, {
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            ...(opcoes || {})
+        });
+
+        const dados = await resposta.json().catch(function () {
+            return {};
+        });
+
+        if (!resposta.ok) {
+            throw new Error(
+                dados.erro ||
+                dados.mensagem ||
+                (resposta.status === 401
+                    ? "Sua sessão expirou. Entre novamente no sistema."
+                    : "Erro ao comunicar com o servidor.")
+            );
+        }
+
+        return dados;
+    }
+
+    async function carregarPacientes() {
+        botaoAtualizar.disabled = true;
+        botaoAtualizar.textContent = "Carregando...";
+
+        mostrarEstado(
+            "⏳",
+            "Carregando pacientes",
+            "Buscando os pacientes encaminhados pela triagem."
+        );
+
+        try {
+            const dados = await api("/triagens");
+
+            pacientes = Array.isArray(dados) ? dados : [];
+
+            renderizar();
+
+        } catch (erro) {
+            console.error("Erro ao carregar pacientes:", erro);
+
+            mostrarEstado(
+                "❌",
+                "Não foi possível carregar",
+                erro.message || "Verifique sua conexão com o servidor."
+            );
+
+        } finally {
+            botaoAtualizar.disabled = false;
+            botaoAtualizar.textContent = "↻ Atualizar";
+        }
+    }
+
+    async function chamarPaciente(id, nome) {
+        const numero = consultorio.value.trim();
+
+        if (!numero) {
+            mostrarMensagem("Informe o número do consultório.", "erro");
+            consultorio.focus();
+            return;
+        }
+
+        try {
+            await api("/tv/chamar", {
+                method: "POST",
+                body: JSON.stringify({
+                    paciente: nome,
+                    localTipo: "CONSULTÓRIO",
+                    localNumero: numero
+                })
+            });
+
+            mostrarMensagem(
+                "Paciente chamado no painel da TV com sucesso!",
+                "sucesso"
+            );
+
+        } catch (erro) {
+            console.error("Erro ao chamar paciente:", erro);
+            mostrarMensagem(
+                erro.message || "Não foi possível chamar o paciente.",
+                "erro"
+            );
+        }
+    }
+
+    function atenderPaciente(id) {
+        if (!id) {
+            mostrarMensagem(
+                "Este paciente não possui um identificador válido.",
+                "erro"
+            );
+            return;
+        }
+
+        const destino = "consulta.html?id=" + encodeURIComponent(id);
+        window.location.href = destino;
+    }
+
+    lista.addEventListener("click", function (evento) {
+        const botao = evento.target.closest("button[data-acao]");
+
+        if (!botao) return;
+
+        const acao = botao.dataset.acao;
+        const id = botao.dataset.id;
+
+        if (acao === "atender") {
+            atenderPaciente(id);
+        }
+
+        if (acao === "chamar") {
+            chamarPaciente(id, botao.dataset.nome || "");
+        }
     });
 
-    if (!prescricoes.length) {
-        lista.innerHTML = estadoVazio("💊", "Nenhuma medicação prescrita.");
-        return;
-    }
+    busca.addEventListener("input", renderizar);
+    botaoAtualizar.addEventListener("click", carregarPacientes);
 
-    if (!filtradas.length) {
-        lista.innerHTML = estadoVazio("🔍", "Nenhum resultado para essa busca.");
-        return;
-    }
+    carregarPacientes();
 
-    // Todo texto vem do servidor, então é escapado com esc().
-    lista.innerHTML = filtradas.map(function (c) {
-        const data = c.criadoEm ? Sentinela.formatarData(c.criadoEm) : "";
+    // Atualiza a lista automaticamente a cada 5 segundos.
+    setInterval(carregarPacientes, 5000);
 
-        return '<article class="item-card">' +
-            '<div class="item-topo">' +
-                "<h3>" + esc(c.paciente) + "</h3>" +
-                (data ? '<span class="muted">' + esc(data) + "</span>" : "") +
-            "</div>" +
-            "<p><strong>Medicação:</strong> " + esc(c.medicacao) + "</p>" +
-            "<p><strong>Diagnóstico:</strong> " + esc(c.diagnostico) + "</p>" +
-            "<p><strong>Observações:</strong> " + esc(c.obs || "Nenhuma") + "</p>" +
-        "</article>";
-    }).join("");
-}
-
-async function carregarMedicacoesPrescritas() {
-    lista.innerHTML = estadoVazio("⏳", "Carregando...");
-
-    try {
-        const dados = await Sentinela.api("/medicacoes");
-        prescricoes = Array.isArray(dados) ? dados : [];
-        renderizar();
-    } catch (erro) {
-        lista.innerHTML = estadoVazio("❌", erro.message || "Não foi possível carregar as medicações.");
-    }
-}
-
-busca.addEventListener("input", renderizar);
-document.getElementById("btnAtualizar").addEventListener("click", carregarMedicacoesPrescritas);
-
-carregarMedicacoesPrescritas();
+})();
 </script>
 
 </body>
