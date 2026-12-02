@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Projeto-Sentinela</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f1f7fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(20, 75, 110, .10);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 65px;
+            height: 65px;
+            background: #2788c5;
+            color: white;
+            border-radius: 17px;
+            display: grid;
+            place-items: center;
+            font-size: 43px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #17334b;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            color: #8293a1;
+            font-size: 13px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #17334b;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce6ee;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #2788c5;
+            box-shadow: 0 0 0 3px rgba(39,136,197,.10);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #2788c5;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #176b9f;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        #mensagem {
+            display: none;
+            margin-top: 17px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .erro {
+            display: block !important;
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .sucesso {
+            display: block !important;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .voltar {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #2788c5;
+            text-decoration: none;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">
+        <div class="logo-icon">+</div>
+        <h1>Projeto-Sentinela</h1>
+        <p class="subtitulo">Acesso ao sistema de gestão em saúde</p>
+    </div>
+
+    <form id="formLogin">
+
+        <div class="campo">
+            <label for="usuario">Usuário</label>
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Digite seu usuário"
+                autocomplete="username"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="senha">Senha</label>
+            <input
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+            >
+        </div>
+
+        <button type="submit" id="botaoEntrar">
+            Entrar no sistema →
+        </button>
+
+        <div id="mensagem"></div>
+
+    </form>
+
+    <a href="/index.html" class="voltar">← Voltar para o início</a>
+
+</div>
+
+<script>
+    const formulario = document.getElementById("formLogin");
+    const botao = document.getElementById("botaoEntrar");
+    const mensagem = document.getElementById("mensagem");
+
+    formulario.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const usuario = document.getElementById("usuario").value.trim();
+        const senha = document.getElementById("senha").value;
+
+        mensagem.className = "";
+        mensagem.style.display = "none";
+
+        botao.disabled = true;
+        botao.textContent = "Verificando acesso...";
+
+        try {
+            const resposta = await fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    usuario: usuario,
+                    senha: senha
+                })
+            });
+
+            const dados = await resposta.json();
+
+            if (!resposta.ok || dados.sucesso === false) {
+                throw new Error(dados.mensagem || "Usuário ou senha incorretos.");
+            }
+
+            const tipo =
+                dados.tipo ||
+                dados.usuario?.tipo ||
+                dados.usuario?.perfil ||
+                dados.tipoUsuario;
+
+            if (dados.usuario && typeof dados.usuario === "object") {
+                localStorage.setItem("usuario", JSON.stringify(dados.usuario));
+            } else if (dados.usuario) {
+                localStorage.setItem("usuario", dados.usuario);
+            }
+
+            if (tipo) {
+                localStorage.setItem("tipo", tipo);
+            }
+
+            mensagem.textContent = "Login realizado! Entrando...";
+            mensagem.className = "sucesso";
+
+            const paginas = {
+                atendimento: "/atendimento.html",
+                triagem: "/triagem.html",
+                medico: "/medico.html"
+            };
+
+            if (!tipo || !paginas[tipo]) {
+                throw new Error(
+                    "O servidor não informou um perfil válido para este usuário."
+                );
+            }
+
+            setTimeout(() => {
+                window.location.href = paginas[tipo];
+            }, 700);
+
+        } catch (erro) {
+            mensagem.textContent = erro.message || "Não foi possível conectar ao servidor.";
+            mensagem.className = "erro";
+
+            botao.disabled = false;
+            botao.textContent = "Entrar no sistema →";
+        }
+    });
+</script>
+
+</body>
+</html>
