@@ -1,61 +1,58 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075985">
     <title>Alta Médica | Projeto-Sentinela</title>
+
     <style>
-       
         :root {
-            --cor-primaria: #0284c7;
-            --cor-primaria-hover: #0369a1;
-            --cor-fundo: #f1f5f9;
-            --cor-superficie: #ffffff;
-            --cor-texto: #1e293b;
-            --cor-texto-suave: #64748b;
-            --cor-borda: #e2e8f0;
-            --cor-tag-fundo: #e0f2fe;
-            --cor-tag-texto: #0369a1;
-
-            --cor-sucesso: #16a34a;
-            --cor-sucesso-fundo: #dcfce7;
-            --cor-erro: #dc2626;
-            --cor-erro-fundo: #fee2e2;
-
-            --raio-borda: 10px;
-            --sombra-suave: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            --transicao: all 0.2s ease-in-out;
+            --azul: #0284c7;
+            --azul-escuro: #075985;
+            --azul-hover: #0369a1;
+            --azul-claro: #e0f2fe;
+            --fundo: #f1f5f9;
+            --branco: #ffffff;
+            --texto: #1e293b;
+            --suave: #64748b;
+            --borda: #e2e8f0;
+            --verde: #16a34a;
+            --verde-fundo: #dcfce7;
+            --vermelho: #dc2626;
+            --vermelho-fundo: #fee2e2;
+            --sombra: 0 5px 20px rgba(15,23,42,.06);
+            --raio: 14px;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
         body {
-            background-color: var(--cor-fundo);
-            color: var(--cor-texto);
-            line-height: 1.6;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
+            background: var(--fundo);
+            color: var(--texto);
         }
 
-        /* =========================================
-           CABEÇALHO E NAVEGAÇÃO (.topbar / .nav)
-           ========================================= */
+        /* CABEÇALHO */
+
         .topbar {
-            background-color: var(--cor-superficie);
-            border-bottom: 1px solid var(--cor-borda);
-            padding: 12px 24px;
+            background: var(--branco);
+            border-bottom: 1px solid var(--borda);
+            padding: 14px 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
+            gap: 20px;
             flex-wrap: wrap;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+            box-shadow: 0 2px 8px rgba(0,0,0,.025);
         }
 
         .brand {
@@ -63,316 +60,469 @@
             align-items: center;
             gap: 12px;
             text-decoration: none;
-            color: var(--cor-texto);
+            color: var(--texto);
         }
 
         .brand-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background-color: var(--cor-tag-fundo);
-            color: var(--cor-primaria-hover);
+            width: 46px;
+            height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
-            flex-shrink: 0;
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+            border-radius: 12px;
+            font-size: 24px;
         }
 
         .brand strong {
             display: block;
-            font-size: 1rem;
-            font-weight: 700;
-            line-height: 1.2;
+            font-size: 16px;
+            font-weight: 800;
         }
 
         .brand span {
             display: block;
-            font-size: 0.78rem;
-            color: var(--cor-texto-suave);
+            margin-top: 3px;
+            color: var(--suave);
+            font-size: 12px;
         }
 
         .nav {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-wrap: wrap;
         }
 
         .nav a {
-            text-decoration: none;
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: var(--cor-texto-suave);
-            padding: 7px 12px;
+            padding: 9px 11px;
             border-radius: 8px;
-            transition: var(--transicao);
+            color: var(--suave);
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+            transition: .2s;
         }
 
         .nav a:hover {
-            background-color: #f8fafc;
-            color: var(--cor-texto);
+            background: #f1f5f9;
+            color: var(--azul-escuro);
         }
 
         .nav a.active {
-            background-color: var(--cor-tag-fundo);
-            color: var(--cor-primaria-hover);
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
         }
 
-        /* =========================================
-           LAYOUT PRINCIPAL
-           ========================================= */
+        /* CONTEÚDO */
+
         .container {
-            width: 100%;
-            max-width: 1040px;
+            width: 94%;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 32px 20px;
+            padding: 32px 0;
             flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
         }
 
-        /* =========================================
-           TÍTULO DA PÁGINA (.page-title)
-           ========================================= */
-        .page-title {
+        .cabecalho-pagina {
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
-            gap: 16px;
+            align-items: center;
+            gap: 20px;
             flex-wrap: wrap;
+            margin-bottom: 25px;
         }
 
-        .page-tag {
-            display: inline-block;
-            background-color: var(--cor-tag-fundo);
-            color: var(--cor-tag-texto);
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-bottom: 8px;
+        .identificacao {
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
-        .page-title h1 {
-            font-size: 1.85rem;
-            font-weight: 700;
-            color: var(--cor-texto);
+        .icone-pagina {
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
+            background: var(--azul-claro);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+        }
+
+        .etiqueta {
+            color: var(--azul);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            font-size: 27px;
             line-height: 1.2;
+            color: var(--texto);
         }
 
-        .page-title p {
-            color: var(--cor-texto-suave);
-            font-size: 0.95rem;
-            margin-top: 4px;
+        .subtitulo {
+            color: var(--suave);
+            font-size: 14px;
+            margin-top: 6px;
         }
 
-        /* =========================================
-           PAINÉIS E FORMULÁRIO (.panel / .form-card)
-           ========================================= */
-        .panel,
-        .form-card {
-            background-color: var(--cor-superficie);
-            border: 1px solid var(--cor-borda);
-            border-radius: var(--raio-borda);
-            padding: 24px;
-            box-shadow: var(--sombra-suave);
-        }
+        /* BOTÕES */
 
-        .panel h2,
-        .form-card h2 {
-            font-size: 1.15rem;
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            background: var(--azul);
+            color: white;
+            font-size: 14px;
             font-weight: 700;
-            color: var(--cor-texto);
-            margin-bottom: 14px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--cor-borda);
+            text-decoration: none;
+            cursor: pointer;
+            transition: .2s;
         }
 
-        .muted {
-            font-size: 0.9rem;
-            color: var(--cor-texto-suave);
+        .btn:hover:not(:disabled) {
+            background: var(--azul-hover);
+            transform: translateY(-1px);
         }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .btn-voltar {
+            background: white;
+            color: var(--texto);
+            border-color: var(--borda);
+        }
+
+        .btn-voltar:hover:not(:disabled) {
+            background: #f8fafc;
+            color: var(--azul-escuro);
+        }
+
+        .btn-limpar {
+            background: white;
+            color: #475569;
+            border-color: var(--borda);
+        }
+
+        .btn-limpar:hover:not(:disabled) {
+            background: #f1f5f9;
+            color: var(--texto);
+        }
+
+        /* CARTÕES */
+
+        .card {
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: var(--raio);
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: var(--sombra);
+        }
+
+        .titulo-secao {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 17px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .numero {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .titulo-secao h2 {
+            font-size: 17px;
+        }
+
+        .titulo-secao p {
+            color: var(--suave);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        /* AVISO */
+
+        .aviso {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 17px;
+            border: 1px solid #bae6fd;
+            border-radius: 11px;
+            background: #f0f9ff;
+        }
+
+        .aviso-icone {
+            font-size: 22px;
+        }
+
+        .aviso strong {
+            display: block;
+            color: #075985;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .aviso p {
+            color: #0369a1;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* FORMULÁRIO */
 
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
+            gap: 19px;
         }
 
-        .form-group {
+        .campo {
             display: flex;
             flex-direction: column;
+            gap: 7px;
         }
 
-        .form-group.full {
+        .campo.completo {
             grid-column: 1 / -1;
         }
 
-        .form-group label {
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: var(--cor-texto-suave);
-            margin-bottom: 6px;
+        label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
         }
 
-        input[type="text"],
-        input[type="number"],
-        textarea {
+        .obrigatorio {
+            color: var(--vermelho);
+        }
+
+        input, textarea {
             width: 100%;
-            padding: 11px 14px;
-            font-size: 0.94rem;
-            color: var(--cor-texto);
-            background-color: #f8fafc;
-            border: 1px solid var(--cor-borda);
-            border-radius: 8px;
-            transition: var(--transicao);
+            padding: 12px 14px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            background: #f8fafc;
+            color: var(--texto);
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus, textarea:focus {
+            background: white;
+            border-color: var(--azul);
+            box-shadow: 0 0 0 3px rgba(2,132,199,.12);
         }
 
         textarea {
-            min-height: 120px;
+            min-height: 130px;
             resize: vertical;
+            line-height: 1.6;
         }
 
-        input:focus,
-        textarea:focus {
-            outline: none;
-            background-color: var(--cor-superficie);
-            border-color: var(--cor-primaria);
-            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        .ajuda {
+            color: var(--suave);
+            font-size: 11px;
         }
 
-        /* =========================================
-           BOTÕES (.btn)
-           ========================================= */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px 18px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 8px;
-            border: 1px solid transparent;
-            background-color: var(--cor-primaria);
-            color: #ffffff;
-            cursor: pointer;
-            transition: var(--transicao);
-        }
+        /* CONFIRMAÇÃO */
 
-        .btn:hover:not(:disabled) {
-            background-color: var(--cor-primaria-hover);
-        }
-
-        .btn:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-
-        .btn-secondary {
-            background-color: var(--cor-superficie);
-            color: var(--cor-texto);
-            border-color: var(--cor-borda);
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-        }
-
-        .btn-secondary:hover:not(:disabled) {
-            background-color: #f8fafc;
-            border-color: #cbd5e1;
-        }
-
-        .actions {
+        .confirmacao {
             display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 20px;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 15px;
+            margin-top: 22px;
+            background: #f8fafc;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
         }
 
-        /* =========================================
-           MENSAGENS DE STATUS (.mensagem)
-           ========================================= */
-        .mensagem:empty {
-            display: none;
+        .confirmacao input {
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            accent-color: var(--azul);
+            cursor: pointer;
         }
+
+        .confirmacao label {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        /* AÇÕES */
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 23px;
+            padding-top: 20px;
+            border-top: 1px solid var(--borda);
+        }
+
+        /* MENSAGENS */
 
         .mensagem {
-            margin-top: 16px;
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-size: 0.92rem;
+            display: none;
+            padding: 14px 16px;
+            margin-top: 18px;
+            border-radius: 9px;
+            font-size: 13px;
             font-weight: 600;
-            border: 1px solid transparent;
+            line-height: 1.5;
         }
 
         .mensagem.sucesso {
-            background-color: var(--cor-sucesso-fundo);
-            border-color: #86efac;
+            display: block;
             color: #166534;
+            background: var(--verde-fundo);
+            border: 1px solid #86efac;
         }
 
         .mensagem.erro {
-            background-color: var(--cor-erro-fundo);
-            border-color: #fca5a5;
+            display: block;
             color: #991b1b;
+            background: var(--vermelho-fundo);
+            border: 1px solid #fca5a5;
         }
 
-        /* =========================================
-           RODAPÉ (.footer)
-           ========================================= */
+        /* SUCESSO */
+
+        .resultado-alta {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            background: #f0fdf4;
+        }
+
+        .resultado-alta.visivel {
+            display: block;
+        }
+
+        .resultado-alta h3 {
+            color: #166534;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .resultado-alta p {
+            color: #166534;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* RODAPÉ */
+
         .footer {
-            background-color: var(--cor-superficie);
-            border-top: 1px solid var(--cor-borda);
-            text-align: center;
-            padding: 16px 20px;
-            font-size: 0.85rem;
-            color: var(--cor-texto-suave);
             margin-top: auto;
+            padding: 17px;
+            background: white;
+            border-top: 1px solid var(--borda);
+            text-align: center;
+            color: var(--suave);
+            font-size: 12px;
         }
 
-        /* =========================================
-           RESPONSIVIDADE
-           ========================================= */
-        @media (max-width: 768px) {
+        .footer strong {
+            color: var(--azul-escuro);
+        }
+
+        @media(max-width: 800px) {
             .topbar {
-                padding: 12px 16px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav {
+                width: 100%;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 22px 0;
             }
 
             .form-grid {
                 grid-template-columns: 1fr;
             }
-        }
 
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px 14px;
+            .campo.completo {
+                grid-column: auto;
             }
 
-            .page-title {
-                flex-direction: column;
+            .card {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .cabecalho-pagina {
                 align-items: flex-start;
             }
 
-            .panel,
-            .form-card {
-                padding: 16px;
+            .cabecalho-pagina > .btn {
+                width: 100%;
             }
 
-            .actions .btn {
+            .acoes {
+                flex-direction: column;
+            }
+
+            .acoes .btn {
                 width: 100%;
+            }
+
+            .nav a {
+                font-size: 12px;
+                padding: 8px;
             }
         }
     </style>
 </head>
+
 <body>
 
 <header class="topbar">
+
     <a href="index.html" class="brand">
         <div class="brand-icon">🏥</div>
+
         <div>
             <strong>Projeto-Sentinela</strong>
             <span>Sistema de Gestão em Saúde</span>
@@ -386,185 +536,320 @@
         <a href="medico.html">Painel Médico</a>
         <a href="medicacoes.html">Medicações</a>
         <a href="alta.html" class="active">Alta Médica</a>
+        <a href="almoxarifado.html">Almoxarifado</a>
         <a href="tv.html">Painel TV</a>
     </nav>
+
 </header>
 
 <main class="container">
 
-    <div class="page-title">
-        <div>
-            <span class="page-tag">ENCERRAMENTO DO ATENDIMENTO</span>
-            <h1>Alta médica</h1>
-            <p>Registre os dados do paciente e as orientações de alta.</p>
+    <section class="cabecalho-pagina">
+
+        <div class="identificacao">
+
+            <div class="icone-pagina">📋</div>
+
+            <div>
+                <div class="etiqueta">ENCERRAMENTO DO ATENDIMENTO</div>
+                <h1>Alta médica</h1>
+                <p class="subtitulo">
+                    Registre a conclusão do atendimento e as orientações ao paciente.
+                </p>
+            </div>
+
         </div>
 
-        <a href="medico.html" class="btn btn-secondary">
-            ← Painel médico
+        <a href="medico.html" class="btn btn-voltar">
+            ← Voltar ao painel médico
         </a>
-    </div>
 
-    <section class="panel">
-        <h2>Informações importantes</h2>
-        <p class="muted">
-            Confira a identificação do paciente e registre as orientações
-            definidas pelo profissional responsável antes de concluir a alta.
-        </p>
     </section>
 
-    <section class="form-card">
-        <h2>📄 Registro de alta</h2>
+    <section class="card">
 
-        <form id="formAlta">
+        <div class="titulo-secao">
+            <div class="numero">1</div>
+
+            <div>
+                <h2>Orientações importantes</h2>
+                <p>Confira as informações antes de registrar a alta.</p>
+            </div>
+        </div>
+
+        <div class="aviso">
+            <div class="aviso-icone">ℹ️</div>
+
+            <div>
+                <strong>Atenção ao registro de alta</strong>
+
+                <p>
+                    Confirme a identificação do paciente e registre as orientações
+                    definidas pelo profissional responsável. A alta deve ser realizada
+                    somente após a avaliação e autorização clínica.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="card">
+
+        <div class="titulo-secao">
+            <div class="numero">2</div>
+
+            <div>
+                <h2>Identificação do paciente</h2>
+                <p>Informe os dados do paciente que receberá alta.</p>
+            </div>
+        </div>
+
+        <form id="formAlta" novalidate>
+
             <div class="form-grid">
 
-                <div class="form-group">
-                    <label for="pacienteId">ID do paciente *</label>
+                <div class="campo">
+                    <label for="pacienteId">
+                        ID do paciente <span class="obrigatorio">*</span>
+                    </label>
+
                     <input
                         type="number"
                         id="pacienteId"
                         name="pacienteId"
                         min="1"
+                        step="1"
                         placeholder="Número do cadastro"
                         required
                     >
+
+                    <span class="ajuda">
+                        Utilize o ID registrado no cadastro do paciente.
+                    </span>
                 </div>
 
-                <div class="form-group">
-                    <label for="paciente">Nome do paciente *</label>
+                <div class="campo">
+                    <label for="paciente">
+                        Nome completo <span class="obrigatorio">*</span>
+                    </label>
+
                     <input
                         type="text"
                         id="paciente"
                         name="paciente"
-                        placeholder="Nome completo"
+                        placeholder="Nome completo do paciente"
+                        autocomplete="off"
                         required
                     >
                 </div>
 
-                <div class="form-group full">
-                    <label for="orientacoes">Orientações de alta *</label>
+            </div>
+
+            <div class="titulo-secao" style="margin-top:32px;">
+                <div class="numero">3</div>
+
+                <div>
+                    <h2>Orientações de alta</h2>
+                    <p>Registre as recomendações fornecidas ao paciente.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="campo completo">
+                    <label for="orientacoes">
+                        Orientações médicas <span class="obrigatorio">*</span>
+                    </label>
+
                     <textarea
                         id="orientacoes"
                         name="orientacoes"
                         placeholder="Registre as orientações fornecidas pelo profissional responsável..."
                         required
                     ></textarea>
+
+                    <span class="ajuda">
+                        Inclua somente as orientações efetivamente definidas
+                        pelo profissional responsável.
+                    </span>
                 </div>
 
             </div>
 
-            <div class="actions">
-                <button type="submit" class="btn" id="btnSalvar">
-                    Registrar alta
-                </button>
+            <div class="confirmacao">
+                <input
+                    type="checkbox"
+                    id="confirmar"
+                    name="confirmar"
+                    required
+                >
 
-                <button type="reset" class="btn btn-secondary">
-                    Limpar formulário
-                </button>
+                <label for="confirmar">
+                    Confirmo que os dados foram conferidos e que o registro
+                    está autorizado pelo profissional responsável.
+                </label>
             </div>
 
-            <div id="mensagem" class="mensagem" role="status"
-                 aria-live="polite"></div>
+            <div class="acoes">
+
+                <button
+                    type="submit"
+                    class="btn"
+                    id="btnSalvar"
+                >
+                    ✓ Registrar alta médica
+                </button>
+
+                <button
+                    type="reset"
+                    class="btn btn-limpar"
+                >
+                    Limpar formulário
+                </button>
+
+            </div>
+
+            <div
+                id="mensagem"
+                class="mensagem"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <div class="resultado-alta" id="resultadoAlta">
+                <h3>✓ Registro enviado com sucesso!</h3>
+                <p>
+                    O sistema confirmou o registro da alta médica.
+                </p>
+            </div>
+
         </form>
+
     </section>
 
 </main>
 
 <footer class="footer">
-    <p>© 2026 Projeto-Sentinela — Sistema de Gestão em Saúde</p>
+    <strong>Projeto-Sentinela</strong>
+    · Sistema de Gestão em Saúde
+    · 2026
 </footer>
 
 <script>
-const formAlta = document.getElementById("formAlta");
-const mensagem = document.getElementById("mensagem");
-const btnSalvar = document.getElementById("btnSalvar");
+    const formAlta = document.getElementById("formAlta");
+    const mensagem = document.getElementById("mensagem");
+    const btnSalvar = document.getElementById("btnSalvar");
+    const resultadoAlta = document.getElementById("resultadoAlta");
 
-function mostrarMensagem(texto, tipo) {
-    mensagem.textContent = texto;
-    mensagem.className = "mensagem " + tipo;
-}
-
-formAlta.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const pacienteId = document
-        .getElementById("pacienteId").value.trim();
-
-    const paciente = document
-        .getElementById("paciente").value.trim();
-
-    const orientacoes = document
-        .getElementById("orientacoes").value.trim();
-
-    if (!pacienteId || !paciente || !orientacoes) {
-        mostrarMensagem(
-            "Preencha todos os campos obrigatórios.",
-            "erro"
-        );
-        return;
+    function mostrarMensagem(texto, tipo) {
+        mensagem.textContent = texto;
+        mensagem.className = "mensagem " + tipo;
     }
 
-    if (!Number.isInteger(Number(pacienteId)) ||
-        Number(pacienteId) < 1) {
-        mostrarMensagem(
-            "Informe um ID de paciente válido.",
-            "erro"
-        );
-        return;
+    function limparMensagem() {
+        mensagem.textContent = "";
+        mensagem.className = "mensagem";
+        resultadoAlta.classList.remove("visivel");
     }
 
-    const dadosAlta = {
-        pacienteId: Number(pacienteId),
-        paciente,
-        orientacoes
-    };
+    formAlta.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        limparMensagem();
 
-    btnSalvar.disabled = true;
-    btnSalvar.textContent = "Registrando...";
-    mensagem.textContent = "";
-    mensagem.className = "mensagem";
+        const pacienteId = document
+            .getElementById("pacienteId").value.trim();
 
-    try {
-        const resposta = await fetch("/alta", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(dadosAlta)
-        });
+        const paciente = document
+            .getElementById("paciente").value.trim();
 
-        const resultado = await resposta.json().catch(() => ({}));
+        const orientacoes = document
+            .getElementById("orientacoes").value.trim();
 
-        if (!resposta.ok) {
-            throw new Error(
-                resultado.mensagem ||
-                resultado.erro ||
-                "Não foi possível registrar a alta."
+        const confirmar = document
+            .getElementById("confirmar").checked;
+
+        if (!pacienteId || !paciente || !orientacoes) {
+            mostrarMensagem(
+                "Preencha todos os campos obrigatórios.",
+                "erro"
             );
+            return;
         }
 
-        mostrarMensagem(
-            resultado.mensagem || "Alta registrada com sucesso!",
-            "sucesso"
-        );
+        if (!Number.isInteger(Number(pacienteId)) ||
+            Number(pacienteId) < 1) {
+            mostrarMensagem(
+                "Informe um ID de paciente válido.",
+                "erro"
+            );
+            return;
+        }
 
-        formAlta.reset();
+        if (!confirmar) {
+            mostrarMensagem(
+                "Confirme a conferência dos dados e a autorização profissional antes de continuar.",
+                "erro"
+            );
+            return;
+        }
 
-    } catch (erro) {
-        mostrarMensagem(
-            erro.message || "Erro de conexão com o servidor.",
-            "erro"
-        );
-    } finally {
-        btnSalvar.disabled = false;
-        btnSalvar.textContent = "Registrar alta";
-    }
-});
+        const dadosAlta = {
+            pacienteId: Number(pacienteId),
+            paciente,
+            orientacoes
+        };
 
-formAlta.addEventListener("reset", function() {
-    mensagem.textContent = "";
-    mensagem.className = "mensagem";
-});
+        btnSalvar.disabled = true;
+        btnSalvar.textContent = "Registrando alta...";
+
+        try {
+            const resposta = await fetch("/alta", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify(dadosAlta)
+            });
+
+            const resultado = await resposta.json().catch(() => ({}));
+
+            if (!resposta.ok) {
+                if (resposta.status === 401) {
+                    throw new Error(
+                        "Sua sessão expirou. Entre novamente no sistema."
+                    );
+                }
+
+                throw new Error(
+                    resultado.mensagem ||
+                    resultado.erro ||
+                    "Não foi possível registrar a alta médica."
+                );
+            }
+
+            mostrarMensagem(
+                resultado.mensagem || "Alta médica registrada com sucesso!",
+                "sucesso"
+            );
+
+            resultadoAlta.classList.add("visivel");
+            formAlta.reset();
+
+        } catch (erro) {
+            mostrarMensagem(
+                erro.message || "Erro de conexão com o servidor.",
+                "erro"
+            );
+        } finally {
+            btnSalvar.disabled = false;
+            btnSalvar.textContent = "✓ Registrar alta médica";
+        }
+    });
+
+    formAlta.addEventListener("reset", function() {
+        limparMensagem();
+    });
 </script>
 
 </body>
