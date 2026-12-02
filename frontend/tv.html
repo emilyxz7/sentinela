@@ -4,15 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071827">
     <title>Painel de Chamadas | Projeto-Sentinela</title>
-    <link rel="stylesheet" href="css/style.css">
 
     <style>
+        :root {
+            --fundo: #071827;
+            --fundo-card: #10283b;
+            --azul: #0ea5e9;
+            --azul-claro: #38bdf8;
+            --branco: #ffffff;
+            --cinza: #a9bdcc;
+            --verde: #22c55e;
+            --vermelho: #ef4444;
+            --borda: rgba(255,255,255,.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
         body {
             min-height: 100vh;
-            margin: 0;
-            background: #111315;
-            color: #ffffff;
+            background:
+                radial-gradient(circle at 50% 35%, #123a55 0%, transparent 55%),
+                var(--fundo);
+            color: var(--branco);
+            overflow-x: hidden;
         }
 
         .tv-wrapper {
@@ -21,157 +42,320 @@
             flex-direction: column;
         }
 
+        /* CABEÇALHO */
+
         .tv-header {
+            min-height: 100px;
+            padding: 20px 5%;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            padding: 22px 5%;
-            background: #1c1f22;
-            border-bottom: 1px solid #35393d;
+            justify-content: space-between;
+            gap: 25px;
+            background: rgba(5, 19, 32, .92);
+            border-bottom: 1px solid var(--borda);
         }
 
         .tv-brand {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
         }
 
         .tv-logo {
-            width: 48px;
-            height: 48px;
-            display: grid;
-            place-items: center;
-            border-radius: 14px;
-            background: #ffffff;
-            color: #17191b;
-            font-size: 25px;
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--azul), #0369a1);
+            border-radius: 17px;
+            font-size: 30px;
+            box-shadow: 0 5px 20px rgba(14,165,233,.25);
         }
 
         .tv-brand h1 {
-            margin: 0;
-            font-size: clamp(18px, 2vw, 25px);
+            font-size: clamp(20px, 2vw, 28px);
+            font-weight: 800;
+            letter-spacing: .3px;
         }
 
         .tv-brand p {
-            margin: 5px 0 0;
-            color: #aeb4ba;
+            margin-top: 5px;
+            color: var(--cinza);
             font-size: 13px;
         }
 
-        .tv-clock {
-            font-size: clamp(24px, 3vw, 38px);
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-            letter-spacing: 2px;
+        .tv-info {
+            text-align: right;
         }
+
+        .tv-data {
+            color: var(--cinza);
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .tv-clock {
+            font-size: clamp(27px, 3vw, 42px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* CONTEÚDO */
 
         .tv-main {
             flex: 1;
+            width: 100%;
+            max-width: 1450px;
+            margin: auto;
+            padding: 45px 5%;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            padding: 45px 5%;
+            justify-content: center;
             text-align: center;
         }
 
+        .tv-heading {
+            margin-bottom: 30px;
+        }
+
         .tv-label {
-            margin-bottom: 18px;
-            color: #b9c0c6;
-            font-size: clamp(14px, 1.5vw, 20px);
-            font-weight: 700;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-        }
-
-        .tv-call-box {
-            width: 100%;
-            max-width: 1100px;
-            padding: clamp(28px, 6vw, 70px) 20px;
-            border: 1px solid #3b4045;
-            border-radius: 28px;
-            background: linear-gradient(145deg, #222629, #181a1c);
-            box-shadow: 0 20px 70px rgba(0, 0, 0, .3);
-        }
-
-        .tv-patient {
-            margin: 0;
-            overflow-wrap: anywhere;
-            font-size: clamp(34px, 6vw, 76px);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border: 1px solid rgba(56,189,248,.3);
+            border-radius: 30px;
+            background: rgba(14,165,233,.12);
+            color: var(--azul-claro);
+            font-size: 13px;
             font-weight: 800;
-            line-height: 1.15;
-        }
-
-        .tv-divider {
-            width: 100px;
-            height: 5px;
-            margin: 32px auto;
-            border-radius: 10px;
-            background: #ffffff;
-        }
-
-        .tv-location-label {
-            margin-bottom: 12px;
-            color: #aeb4ba;
-            font-size: 14px;
-            font-weight: 700;
             letter-spacing: 3px;
             text-transform: uppercase;
         }
 
-        .tv-location {
-            margin: 0;
-            font-size: clamp(25px, 4vw, 48px);
+        .tv-pulse {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--azul-claro);
+            box-shadow: 0 0 12px var(--azul-claro);
+            animation: pulsar 1.5s infinite;
+        }
+
+        @keyframes pulsar {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .4;
+                transform: scale(.8);
+            }
+        }
+
+        .tv-heading h2 {
+            margin-top: 18px;
+            font-size: clamp(25px, 3vw, 39px);
             font-weight: 700;
+        }
+
+        .tv-heading p {
+            margin-top: 8px;
+            color: var(--cinza);
+            font-size: 15px;
+        }
+
+        /* CARTÃO DA CHAMADA */
+
+        .tv-call-box {
+            width: 100%;
+            max-width: 1120px;
+            padding: clamp(35px, 6vw, 75px) 25px;
+            background: linear-gradient(145deg, #15364e, #0d2437);
+            border: 1px solid rgba(56,189,248,.23);
+            border-radius: 27px;
+            box-shadow:
+                0 25px 80px rgba(0,0,0,.35),
+                inset 0 1px rgba(255,255,255,.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tv-call-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #0284c7, #38bdf8, #0284c7);
+        }
+
+        .tv-patient-label {
+            color: var(--cinza);
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .tv-patient {
+            margin-top: 22px;
+            font-size: clamp(36px, 7vw, 82px);
+            line-height: 1.12;
+            font-weight: 900;
+            overflow-wrap: anywhere;
+            color: var(--branco);
+            text-shadow: 0 5px 25px rgba(0,0,0,.25);
+        }
+
+        .tv-divider {
+            width: 110px;
+            height: 5px;
+            margin: 35px auto;
+            border-radius: 20px;
+            background: var(--azul-claro);
+            box-shadow: 0 0 18px rgba(56,189,248,.35);
+        }
+
+        .tv-location-label {
+            color: var(--cinza);
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .tv-location {
+            margin-top: 15px;
+            color: var(--azul-claro);
+            font-size: clamp(30px, 5vw, 58px);
+            font-weight: 900;
+            overflow-wrap: anywhere;
         }
 
         .tv-waiting {
             margin-top: 25px;
-            color: #c2c7cc;
-            font-size: 17px;
+            color: #d0e1ed;
+            font-size: clamp(14px, 1.5vw, 18px);
         }
+
+        /* ESTADO DA CHAMADA */
+
+        .tv-status-chamada {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 19px;
+            border-radius: 30px;
+            background: rgba(34,197,94,.12);
+            border: 1px solid rgba(34,197,94,.3);
+            color: #86efac;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .tv-status-chamada .ponto {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--verde);
+        }
+
+        .tv-status-chamada.aguardando {
+            background: rgba(148,163,184,.1);
+            border-color: rgba(148,163,184,.2);
+            color: var(--cinza);
+        }
+
+        .tv-status-chamada.aguardando .ponto {
+            background: #94a3b8;
+        }
+
+        /* CONEXÃO */
 
         .tv-status {
             display: inline-flex;
             align-items: center;
             gap: 9px;
             margin-top: 30px;
-            padding: 10px 16px;
-            border: 1px solid #41464b;
+            padding: 10px 17px;
+            border: 1px solid var(--borda);
             border-radius: 30px;
-            color: #d4d8dc;
-            font-size: 13px;
+            background: rgba(255,255,255,.04);
+            color: var(--cinza);
+            font-size: 12px;
         }
 
         .tv-status-dot {
             width: 9px;
             height: 9px;
             border-radius: 50%;
-            background: #8b9299;
+            background: #94a3b8;
         }
 
         .tv-status.online .tv-status-dot {
-            background: #54d68b;
+            background: var(--verde);
+            box-shadow: 0 0 10px rgba(34,197,94,.5);
         }
 
         .tv-status.offline .tv-status-dot {
-            background: #ff7272;
+            background: var(--vermelho);
+            box-shadow: 0 0 10px rgba(239,68,68,.5);
         }
 
+        /* RODAPÉ */
+
         .tv-footer {
-            padding: 20px;
-            border-top: 1px solid #35393d;
-            color: #aeb4ba;
-            text-align: center;
-            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 20px 5%;
+            background: rgba(5,19,32,.92);
+            border-top: 1px solid var(--borda);
+            color: var(--cinza);
+            font-size: 12px;
         }
 
         .tv-footer strong {
-            color: #ffffff;
+            color: white;
         }
 
-        @media (max-width: 600px) {
+        .tv-footer span {
+            color: #7dd3fc;
+        }
+
+        /* DESTAQUE DE NOVA CHAMADA */
+
+        .nova-chamada {
+            animation: destaque 1s ease;
+        }
+
+        @keyframes destaque {
+            0% {
+                transform: scale(.98);
+                border-color: white;
+            }
+
+            50% {
+                transform: scale(1.01);
+                border-color: var(--azul-claro);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media(max-width: 650px) {
             .tv-header {
                 flex-direction: column;
                 text-align: center;
@@ -181,37 +365,70 @@
                 flex-direction: column;
             }
 
+            .tv-info {
+                text-align: center;
+            }
+
+            .tv-main {
+                padding: 35px 5%;
+            }
+
             .tv-label {
-                letter-spacing: 3px;
+                letter-spacing: 2px;
+                font-size: 11px;
             }
 
             .tv-call-box {
-                box-sizing: border-box;
+                padding: 40px 17px;
+            }
+
+            .tv-footer {
+                justify-content: center;
+                text-align: center;
             }
         }
     </style>
 </head>
 
 <body>
+
 <div class="tv-wrapper">
 
     <header class="tv-header">
+
         <div class="tv-brand">
             <div class="tv-logo">🏥</div>
+
             <div>
                 <h1>Projeto-Sentinela</h1>
-                <p>Painel de chamadas de pacientes</p>
+                <p>Sistema de Gestão e Atendimento em Saúde</p>
             </div>
         </div>
 
-        <div id="relogio" class="tv-clock">--:--:--</div>
+        <div class="tv-info">
+            <div id="dataAtual" class="tv-data">Carregando data...</div>
+            <div id="relogio" class="tv-clock">--:--:--</div>
+        </div>
+
     </header>
 
     <main class="tv-main">
-        <div class="tv-label">Atenção, paciente chamado</div>
 
-        <section class="tv-call-box" aria-live="polite">
-            <p class="tv-location-label">Paciente</p>
+        <div class="tv-heading">
+            <div class="tv-label">
+                <span class="tv-pulse"></span>
+                Painel de chamadas
+            </div>
+
+            <h2>Atendimento ao paciente</h2>
+
+            <p>Acompanhe as chamadas realizadas pela equipe de atendimento.</p>
+        </div>
+
+        <section class="tv-call-box" id="caixaChamada" aria-live="polite">
+
+            <p class="tv-patient-label">Paciente chamado</p>
+
             <h2 id="nomePaciente" class="tv-patient">
                 Aguardando chamada
             </h2>
@@ -219,122 +436,186 @@
             <div class="tv-divider"></div>
 
             <p class="tv-location-label">Dirija-se ao local</p>
+
             <h3 id="localPaciente" class="tv-location">
                 Aguarde sua chamada
             </h3>
 
             <p id="mensagemTV" class="tv-waiting">
-                Assim que houver uma chamada, ela aparecerá aqui.
+                Assim que houver uma chamada, as informações aparecerão aqui.
             </p>
+
+            <div class="tv-status-chamada aguardando" id="statusChamada">
+                <span class="ponto"></span>
+                <span id="textoChamada">Aguardando novo paciente</span>
+            </div>
+
         </section>
 
         <div id="statusConexao" class="tv-status">
             <span class="tv-status-dot"></span>
             <span id="textoConexao">Conectando ao sistema...</span>
         </div>
+
     </main>
 
     <footer class="tv-footer">
-        <strong>Projeto-Sentinela</strong> · Sistema de Gestão em Saúde
+        <div>
+            <strong>Projeto-Sentinela</strong>
+            <span> · </span>
+            Sistema de Gestão em Saúde
+        </div>
+
+        <div>Organização e cuidado em cada atendimento.</div>
     </footer>
 
 </div>
 
 <script>
-const nomePaciente = document.getElementById("nomePaciente");
-const localPaciente = document.getElementById("localPaciente");
-const mensagemTV = document.getElementById("mensagemTV");
-const relogio = document.getElementById("relogio");
-const statusConexao = document.getElementById("statusConexao");
-const textoConexao = document.getElementById("textoConexao");
+    const nomePaciente = document.getElementById("nomePaciente");
+    const localPaciente = document.getElementById("localPaciente");
+    const mensagemTV = document.getElementById("mensagemTV");
+    const relogio = document.getElementById("relogio");
+    const dataAtual = document.getElementById("dataAtual");
 
-let ultimaChamada = null;
-let conectado = false;
+    const statusConexao = document.getElementById("statusConexao");
+    const textoConexao = document.getElementById("textoConexao");
 
-function atualizarRelogio() {
-    const agora = new Date();
+    const statusChamada = document.getElementById("statusChamada");
+    const textoChamada = document.getElementById("textoChamada");
+    const caixaChamada = document.getElementById("caixaChamada");
 
-    relogio.textContent = agora.toLocaleTimeString("pt-BR", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-    });
-}
+    let ultimaChamada = null;
+    let primeiraConsulta = true;
 
-function atualizarStatus(online) {
-    conectado = online;
+    function atualizarRelogio() {
+        const agora = new Date();
 
-    statusConexao.classList.toggle("online", online);
-    statusConexao.classList.toggle("offline", !online);
-
-    textoConexao.textContent = online
-        ? "Sistema conectado"
-        : "Sem conexão com o servidor";
-}
-
-async function carregarChamada() {
-    try {
-        const resposta = await fetch("/tv/atual", {
-            cache: "no-store"
+        relogio.textContent = agora.toLocaleTimeString("pt-BR", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
         });
 
-        if (!resposta.ok) {
-            throw new Error("Não foi possível consultar a chamada.");
-        }
-
-        const chamada = await resposta.json();
-
-        atualizarStatus(true);
-
-        if (!chamada || !chamada.paciente) {
-            return;
-        }
-
-        const identificador = JSON.stringify(chamada);
-
-        if (identificador !== ultimaChamada) {
-            ultimaChamada = identificador;
-
-            nomePaciente.textContent = chamada.paciente;
-
-            const localTipo = chamada.localTipo || "LOCAL";
-            const localNumero = chamada.localNumero || "";
-
-            localPaciente.textContent =
-                `${localTipo} ${localNumero}`.trim();
-
-            mensagemTV.textContent =
-                "Por favor, dirija-se ao local indicado.";
-
-            // Som opcional para avisar sobre uma nova chamada.
-            try {
-                if ("speechSynthesis" in window) {
-                    window.speechSynthesis.cancel();
-
-                    const aviso = new SpeechSynthesisUtterance(
-                        "Paciente " + chamada.paciente +
-                        ". Dirija-se a " + localPaciente.textContent
-                    );
-
-                    aviso.lang = "pt-BR";
-                    window.speechSynthesis.speak(aviso);
-                }
-            } catch (erroAudio) {
-                // O painel continua funcionando mesmo sem áudio.
-            }
-        }
-
-    } catch (erro) {
-        atualizarStatus(false);
-        console.error("Erro ao carregar chamada:", erro);
+        dataAtual.textContent = agora.toLocaleDateString("pt-BR", {
+            weekday: "long",
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
     }
-}
 
-atualizarRelogio();
-carregarChamada();
+    function atualizarStatusConexao(online) {
+        statusConexao.classList.toggle("online", online);
+        statusConexao.classList.toggle("offline", !online);
 
-setInterval(atualizarRelogio, 1000);
-setInterval(carregarChamada, 3000);
+        textoConexao.textContent = online
+            ? "Sistema conectado"
+            : "Sem conexão com o servidor";
+    }
+
+    function mostrarAguardando() {
+        nomePaciente.textContent = "Aguardando chamada";
+        localPaciente.textContent = "Aguarde sua chamada";
+        mensagemTV.textContent =
+            "Assim que houver uma chamada, as informações aparecerão aqui.";
+
+        statusChamada.classList.add("aguardando");
+        textoChamada.textContent = "Aguardando novo paciente";
+    }
+
+    function anunciarChamada(chamada) {
+        if (!("speechSynthesis" in window)) return;
+
+        try {
+            window.speechSynthesis.cancel();
+
+            const local = `${chamada.localTipo || "LOCAL"} ${chamada.localNumero || ""}`.trim();
+
+            const aviso = new SpeechSynthesisUtterance(
+                "Atenção. Paciente " + chamada.paciente +
+                ". Dirija-se a " + local
+            );
+
+            aviso.lang = "pt-BR";
+            aviso.rate = 0.9;
+            aviso.pitch = 1;
+
+            window.speechSynthesis.speak(aviso);
+        } catch (erro) {
+            console.warn("Áudio indisponível:", erro);
+        }
+    }
+
+    async function carregarChamada() {
+        try {
+            const resposta = await fetch("/tv/atual", {
+                method: "GET",
+                cache: "no-store",
+                credentials: "same-origin"
+            });
+
+            if (!resposta.ok) {
+                throw new Error("Erro ao consultar o painel.");
+            }
+
+            const chamada = await resposta.json();
+
+            atualizarStatusConexao(true);
+
+            if (!chamada || !chamada.paciente) {
+                if (ultimaChamada !== null) {
+                    ultimaChamada = null;
+                    mostrarAguardando();
+                }
+
+                return;
+            }
+
+            const identificador = JSON.stringify(chamada);
+
+            if (identificador !== ultimaChamada) {
+                ultimaChamada = identificador;
+
+                nomePaciente.textContent = chamada.paciente;
+
+                const tipo = chamada.localTipo || "LOCAL";
+                const numero = chamada.localNumero || "";
+
+                localPaciente.textContent = `${tipo} ${numero}`.trim();
+
+                mensagemTV.textContent =
+                    "Por favor, dirija-se ao local indicado pela equipe.";
+
+                statusChamada.classList.remove("aguardando");
+                textoChamada.textContent = "Nova chamada realizada";
+
+                caixaChamada.classList.remove("nova-chamada");
+
+                // Reinicia a animação visual.
+                void caixaChamada.offsetWidth;
+                caixaChamada.classList.add("nova-chamada");
+
+                // Evita anúncio automático na primeira consulta do painel.
+                // Anuncia apenas chamadas que surgirem depois que a tela carregar.
+                if (!primeiraConsulta) {
+                    anunciarChamada(chamada);
+                }
+
+                primeiraConsulta = false;
+            }
+
+        } catch (erro) {
+            atualizarStatusConexao(false);
+            console.error("Erro ao carregar chamada:", erro);
+        }
+    }
+
+    atualizarRelogio();
+    carregarChamada();
+
+    setInterval(atualizarRelogio, 1000);
+    setInterval(carregarChamada, 3000);
 </script>
 
 </body>
