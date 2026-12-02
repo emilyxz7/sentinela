@@ -1,430 +1,546 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Triagem | Projeto-Sentinela</title>
-    <style>
-       
-        :root {
-            --cor-primaria: #0284c7;
-            --cor-primaria-hover: #0369a1;
-            --cor-fundo: #f1f5f9;
-            --cor-superficie: #ffffff;
-            --cor-texto: #1e293b;
-            --cor-texto-suave: #64748b;
-            --cor-borda: #e2e8f0;
-            --cor-tag-fundo: #e0f2fe;
-            --cor-tag-texto: #0369a1;
 
-         
+    <style>
+        :root {
+            --azul: #0284c7;
+            --azul-escuro: #075985;
+            --azul-hover: #0369a1;
+            --azul-claro: #e0f2fe;
+            --fundo: #f1f5f9;
+            --branco: #ffffff;
+            --texto: #172554;
+            --texto-suave: #64748b;
+            --borda: #dbe5ef;
             --verde: #16a34a;
             --verde-fundo: #dcfce7;
             --amarelo: #d97706;
             --amarelo-fundo: #fef3c7;
             --vermelho: #dc2626;
             --vermelho-fundo: #fee2e2;
-
-            --raio-borda: 10px;
-            --sombra-suave: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            --transicao: all 0.2s ease-in-out;
+            --sombra: 0 5px 20px rgba(15, 23, 42, .06);
+            --raio: 14px;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
         body {
-            background-color: var(--cor-fundo);
-            color: var(--cor-texto);
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
             min-height: 100vh;
-        }
-
-   
-        .container {
-            width: 100%;
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 32px 20px;
-            flex: 1;
+            background: var(--fundo);
+            color: var(--texto);
             display: flex;
             flex-direction: column;
-            gap: 22px;
         }
 
-       
-        .page-title {
+        #topbar {
+            background: var(--branco);
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 32px 0;
+            flex: 1;
+        }
+
+        .cabecalho-pagina {
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
-            gap: 16px;
+            align-items: center;
+            gap: 20px;
             flex-wrap: wrap;
+            margin-bottom: 25px;
         }
 
-        .page-tag {
-            display: inline-block;
-            background-color: var(--cor-tag-fundo);
-            color: var(--cor-tag-texto);
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-bottom: 8px;
+        .identificacao {
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
-        .page-title h1 {
-            font-size: 1.85rem;
-            font-weight: 700;
-            color: var(--cor-texto);
+        .icone-pagina {
+            width: 58px;
+            height: 58px;
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .etiqueta {
+            color: var(--azul);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            font-size: 27px;
+            color: var(--texto);
             line-height: 1.2;
         }
 
-        .page-title p {
-            color: var(--cor-texto-suave);
-            font-size: 0.95rem;
-            margin-top: 4px;
+        .subtitulo {
+            color: var(--texto-suave);
+            font-size: 14px;
+            margin-top: 6px;
         }
 
-       
-        .panel,
-        .form-card {
-            background-color: var(--cor-superficie);
-            border: 1px solid var(--cor-borda);
-            border-radius: var(--raio-borda);
-            padding: 24px;
-            box-shadow: var(--sombra-suave);
-        }
-
-        .panel h2,
-        .form-card h2 {
-            font-size: 1.18rem;
-            font-weight: 700;
-            color: var(--cor-texto);
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--cor-borda);
-        }
-
-        .legenda {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-
-        .legenda-item {
-            background-color: #f8fafc;
-            border: 1px solid var(--cor-borda);
-            border-radius: 8px;
-            padding: 14px;
-        }
-
-        .risco {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            padding: 3px 10px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-        }
-
-        .risco-verde {
-            background-color: var(--verde-fundo);
-            color: var(--verde);
-        }
-
-        .risco-amarelo {
-            background-color: var(--amarelo-fundo);
-            color: var(--amarelo);
-        }
-
-        .risco-vermelho {
-            background-color: var(--vermelho-fundo);
-            color: var(--vermelho);
-        }
-
-        .legenda-item p {
-            font-size: 0.88rem;
-            color: var(--cor-texto-suave);
-            line-height: 1.45;
-        }
-
-        .muted {
-            font-size: 0.84rem;
-            color: var(--cor-texto-suave);
-        }
-
-       
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .form-group.full {
-            grid-column: 1 / -1;
-        }
-
-        .form-group label {
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: var(--cor-texto-suave);
-            margin-bottom: 6px;
-        }
-
-        input[type="text"],
-        input[type="number"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 11px 14px;
-            font-size: 0.94rem;
-            color: var(--cor-texto);
-            background-color: #f8fafc;
-            border: 1px solid var(--cor-borda);
-            border-radius: 8px;
-            transition: var(--transicao);
-        }
-
-        textarea {
-            min-height: 88px;
-            resize: vertical;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            background-color: var(--cor-superficie);
-            border-color: var(--cor-primaria);
-            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-        }
-
-       
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 10px 18px;
-            font-size: 0.92rem;
-            font-weight: 600;
+            gap: 8px;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 9px;
+            background: var(--azul);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
             text-decoration: none;
-            border-radius: 8px;
-            border: 1px solid transparent;
-            background-color: var(--cor-primaria);
-            color: #ffffff;
             cursor: pointer;
-            transition: var(--transicao);
+            transition: .2s;
         }
 
-        .btn:hover:not(:disabled) {
-            background-color: var(--cor-primaria-hover);
+        .btn:hover {
+            background: var(--azul-hover);
+            transform: translateY(-1px);
         }
 
         .btn:disabled {
-            opacity: 0.65;
+            opacity: .6;
             cursor: not-allowed;
+            transform: none;
         }
 
-        .btn-secondary {
-            background-color: var(--cor-superficie);
-            color: var(--cor-texto);
-            border-color: var(--cor-borda);
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        .btn-voltar {
+            background: white;
+            color: var(--texto);
+            border: 1px solid var(--borda);
         }
 
-        .btn-secondary:hover:not(:disabled) {
-            background-color: #f8fafc;
-            border-color: #cbd5e1;
+        .btn-voltar:hover {
+            background: #f8fafc;
+            color: var(--azul-escuro);
         }
 
-        .btn-success {
-            background-color: var(--verde);
-            color: #ffffff;
+        .cartao {
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: var(--raio);
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: var(--sombra);
         }
 
-        .btn-success:hover:not(:disabled) {
-            background-color: #15803d;
+        .titulo-secao {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--borda);
         }
 
-        .actions {
+        .numero-secao {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .titulo-secao h2 {
+            font-size: 17px;
+        }
+
+        .titulo-secao p {
+            font-size: 12px;
+            color: var(--texto-suave);
+            margin-top: 3px;
+        }
+
+        .legenda {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .risco-card {
+            padding: 17px;
+            border-radius: 11px;
+            border: 1px solid var(--borda);
+            background: #fafcff;
+        }
+
+        .risco-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 20px;
+            margin-bottom: 9px;
+        }
+
+        .tag-verde {
+            background: var(--verde-fundo);
+            color: var(--verde);
+        }
+
+        .tag-amarelo {
+            background: var(--amarelo-fundo);
+            color: var(--amarelo);
+        }
+
+        .tag-vermelho {
+            background: var(--vermelho-fundo);
+            color: var(--vermelho);
+        }
+
+        .risco-card p {
+            font-size: 13px;
+            color: var(--texto-suave);
+            line-height: 1.5;
+        }
+
+        .aviso {
+            margin-top: 17px;
+            padding: 12px 15px;
+            border-radius: 9px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            color: #075985;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            color: #334155;
+            font-weight: 700;
+        }
+
+        .obrigatorio {
+            color: var(--vermelho);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            background: #f8fafc;
+            color: var(--texto);
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            background: white;
+            border-color: var(--azul);
+            box-shadow: 0 0 0 3px rgba(2,132,199,.12);
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .ajuda {
+            font-size: 11px;
+            color: var(--texto-suave);
+        }
+
+        .campo-acoes {
             display: flex;
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            margin-top: 20px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--borda);
         }
 
-       
-        .mensagem:empty {
-            display: none;
+        .btn-limpar {
+            background: white;
+            color: #475569;
+            border: 1px solid var(--borda);
+        }
+
+        .btn-limpar:hover {
+            background: #f1f5f9;
+            color: var(--texto);
         }
 
         .mensagem {
-            margin-top: 16px;
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-size: 0.92rem;
+            display: none;
+            padding: 14px 16px;
+            margin-top: 18px;
+            border-radius: 9px;
+            font-size: 13px;
             font-weight: 600;
-            border: 1px solid transparent;
+            line-height: 1.5;
         }
 
         .mensagem.sucesso {
-            background-color: var(--verde-fundo);
-            border-color: #86efac;
+            display: block;
+            background: var(--verde-fundo);
+            border: 1px solid #86efac;
             color: #166534;
         }
 
         .mensagem.erro {
-            background-color: var(--vermelho-fundo);
-            border-color: #fca5a5;
+            display: block;
+            background: var(--vermelho-fundo);
+            border: 1px solid #fca5a5;
             color: #991b1b;
         }
 
-        #topbar {
-            background-color: var(--cor-superficie);
-            border-bottom: 1px solid var(--cor-borda);
-            padding: 14px 20px;
+        .proximo-passo {
+            display: none;
+            margin-top: 17px;
+        }
+
+        .proximo-passo.visivel {
+            display: block;
+        }
+
+        .btn-medico {
+            background: var(--verde);
+        }
+
+        .btn-medico:hover {
+            background: #15803d;
         }
 
         #rodape {
-            background-color: var(--cor-superficie);
-            border-top: 1px solid var(--cor-borda);
+            background: white;
+            border-top: 1px solid var(--borda);
+            padding: 17px;
             text-align: center;
-            padding: 16px 20px;
-            font-size: 0.85rem;
-            color: var(--cor-texto-suave);
-            margin-top: auto;
+            color: var(--texto-suave);
+            font-size: 12px;
         }
 
-     
-        @media (max-width: 768px) {
-            .legenda,
+        @media(max-width: 700px) {
+            .container {
+                width: 92%;
+                padding: 23px 0;
+            }
+
+            .legenda {
+                grid-template-columns: 1fr;
+            }
+
             .form-grid {
                 grid-template-columns: 1fr;
             }
-        }
 
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px 14px;
+            .campo-completo {
+                grid-column: auto;
             }
 
-            .page-title {
-                flex-direction: column;
+            .cartao {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .cabecalho-pagina {
                 align-items: flex-start;
             }
 
-            .panel,
-            .form-card {
-                padding: 16px;
+            .cabecalho-pagina > .btn {
+                width: 100%;
             }
 
-            .actions .btn {
+            .campo-acoes {
+                flex-direction: column;
+            }
+
+            .campo-acoes .btn {
                 width: 100%;
             }
         }
     </style>
 </head>
+
 <body>
 
 <header id="topbar"></header>
 
 <main class="container">
 
-    <div class="page-title">
-        <div>
-            <span class="page-tag">AVALIAÇÃO INICIAL</span>
-            <h1>Triagem de pacientes</h1>
-            <p>Registre os sinais e sintomas e classifique o nível de risco.</p>
-        </div>
+    <section class="cabecalho-pagina">
+        <div class="identificacao">
+            <div class="icone-pagina">🩺</div>
 
-        <a href="inicio.html" class="btn btn-secondary">← Início</a>
-    </div>
-
-    <section class="panel">
-        <h2>Classificação de risco</h2>
-
-        <div class="legenda">
-            <div class="legenda-item">
-                <span class="risco risco-verde">VERDE</span>
-                <p>Menor prioridade relativa, conforme protocolo adotado.</p>
-            </div>
-
-            <div class="legenda-item">
-                <span class="risco risco-amarelo">AMARELO</span>
-                <p>Necessita avaliação prioritária conforme a condição clínica.</p>
-            </div>
-
-            <div class="legenda-item">
-                <span class="risco risco-vermelho">VERMELHO</span>
-                <p>Possível emergência. Acione imediatamente a equipe responsável.</p>
+            <div>
+                <div class="etiqueta">ATENDIMENTO • AVALIAÇÃO INICIAL</div>
+                <h1>Triagem de pacientes</h1>
+                <p class="subtitulo">
+                    Registre as informações clínicas e classifique o risco do paciente.
+                </p>
             </div>
         </div>
 
-        <p class="muted">
-            A classificação deve seguir o protocolo clínico da instituição.
-            Este formulário não substitui avaliação profissional.
-        </p>
+        <a href="index.html" class="btn btn-voltar">
+            ← Início
+        </a>
     </section>
 
-    <section class="form-card">
-        <h2>Dados da triagem</h2>
+    <section class="cartao">
+        <div class="titulo-secao">
+            <div class="numero-secao">1</div>
+            <div>
+                <h2>Classificação de risco</h2>
+                <p>Referência visual para a classificação registrada.</p>
+            </div>
+        </div>
+
+        <div class="legenda">
+
+            <div class="risco-card">
+                <span class="risco-tag tag-verde">● VERDE</span>
+                <p>Menor prioridade relativa, conforme avaliação e protocolo institucional.</p>
+            </div>
+
+            <div class="risco-card">
+                <span class="risco-tag tag-amarelo">● AMARELO</span>
+                <p>Necessita avaliação prioritária pela equipe responsável.</p>
+            </div>
+
+            <div class="risco-card">
+                <span class="risco-tag tag-vermelho">● VERMELHO</span>
+                <p>Possível emergência. Acione imediatamente a equipe responsável.</p>
+            </div>
+
+        </div>
+
+        <div class="aviso">
+            <strong>Importante:</strong> a classificação deve seguir o protocolo clínico
+            da instituição e ser realizada por profissional habilitado.
+            Este sistema não substitui avaliação profissional.
+        </div>
+    </section>
+
+    <section class="cartao">
+
+        <div class="titulo-secao">
+            <div class="numero-secao">2</div>
+            <div>
+                <h2>Informações do paciente</h2>
+                <p>Identifique o paciente que será avaliado.</p>
+            </div>
+        </div>
 
         <form id="formTriagem" novalidate>
+
             <div class="form-grid">
 
-                <div class="form-group">
-                    <label for="pacienteId">ID do paciente *</label>
+                <div class="campo">
+                    <label for="pacienteId">
+                        ID do paciente <span class="obrigatorio">*</span>
+                    </label>
+
                     <input
-                        type="number"
+                        type="text"
                         id="pacienteId"
                         name="pacienteId"
-                        min="1"
-                        step="1"
-                        placeholder="Número do cadastro"
+                        placeholder="Digite o ID do cadastro"
+                        autocomplete="off"
                         required
                     >
+
+                    <span class="ajuda">Informe o mesmo ID utilizado no cadastro.</span>
                 </div>
 
-                <div class="form-group">
-                    <label for="nome">Nome do paciente *</label>
+                <div class="campo">
+                    <label for="nome">
+                        Nome completo <span class="obrigatorio">*</span>
+                    </label>
+
                     <input
                         type="text"
                         id="nome"
                         name="nome"
-                        placeholder="Nome completo"
+                        placeholder="Nome completo do paciente"
                         autocomplete="off"
                         required
                     >
                 </div>
 
-                <div class="form-group full">
-                    <label for="sintoma">Sintomas e queixa principal *</label>
+            </div>
+
+            <div class="titulo-secao" style="margin-top:30px;">
+                <div class="numero-secao">3</div>
+                <div>
+                    <h2>Avaliação clínica</h2>
+                    <p>Registre os sintomas e os dados observados.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="campo campo-completo">
+                    <label for="sintoma">
+                        Sintomas e queixa principal <span class="obrigatorio">*</span>
+                    </label>
+
                     <textarea
                         id="sintoma"
                         name="sintoma"
-                        placeholder="Descreva os sintomas relatados..."
+                        placeholder="Descreva os sintomas relatados pelo paciente..."
                         required
                     ></textarea>
                 </div>
 
-                <div class="form-group">
-                    <label for="temperatura">Temperatura (°C) *</label>
+                <div class="campo">
+                    <label for="temperatura">
+                        Temperatura (°C) <span class="obrigatorio">*</span>
+                    </label>
+
                     <input
                         type="number"
                         id="temperatura"
@@ -437,56 +553,69 @@
                     >
                 </div>
 
-                <div class="form-group">
-                    <label for="risco">Classificação de risco *</label>
+                <div class="campo">
+                    <label for="risco">
+                        Classificação de risco <span class="obrigatorio">*</span>
+                    </label>
+
                     <select id="risco" name="risco" required>
-                        <option value="">Selecione o risco</option>
+                        <option value="">Selecione uma classificação</option>
                         <option value="verde">Verde</option>
                         <option value="amarelo">Amarelo</option>
                         <option value="vermelho">Vermelho</option>
                     </select>
                 </div>
 
-                <div class="form-group full">
+                <div class="campo campo-completo">
                     <label for="alergia">Alergias</label>
+
                     <input
                         type="text"
                         id="alergia"
                         name="alergia"
-                        placeholder="Informe as alergias ou deixe em branco se não houver informação"
+                        placeholder="Informe alergias conhecidas ou deixe em branco"
                     >
                 </div>
 
-                <div class="form-group full">
+                <div class="campo campo-completo">
                     <label for="observacao">Observações adicionais</label>
+
                     <textarea
                         id="observacao"
                         name="observacao"
-                        placeholder="Outras informações relevantes..."
+                        placeholder="Informações adicionais relevantes..."
                     ></textarea>
                 </div>
 
             </div>
 
-            <div class="actions">
+            <div class="campo-acoes">
+
                 <button type="submit" class="btn" id="btnSalvar">
-                    Salvar triagem →
+                    ✓ Salvar triagem
                 </button>
 
-                <button type="reset" class="btn btn-secondary">
+                <button type="reset" class="btn btn-limpar">
                     Limpar formulário
                 </button>
+
             </div>
 
-            <div id="mensagem" class="mensagem" role="status"
-                 aria-live="polite"></div>
+            <div
+                id="mensagem"
+                class="mensagem"
+                role="status"
+                aria-live="polite"
+            ></div>
 
-            <div class="actions" id="proximoPasso" hidden>
-                <a href="medico.html" class="btn btn-success">
+            <div class="proximo-passo" id="proximoPasso">
+                <a href="medico.html" class="btn btn-medico">
                     Ver fila no painel médico →
                 </a>
             </div>
+
         </form>
+
     </section>
 
 </main>
@@ -494,113 +623,131 @@
 <footer id="rodape"></footer>
 
 <script src="js/app.js"></script>
+
 <script>
-Sentinela.montarLayout("triagem");
-
-const formTriagem = document.getElementById("formTriagem");
-const mensagemTriagem = document.getElementById("mensagem");
-const btnSalvar = document.getElementById("btnSalvar");
-const campoRisco = document.getElementById("risco");
-const proximoPasso = document.getElementById("proximoPasso");
-
-function mostrarMensagem(texto, tipo) {
-    mensagemTriagem.textContent = texto;
-    mensagemTriagem.className = "mensagem " + tipo;
-}
-
-function limparMensagem() {
-    mensagemTriagem.textContent = "";
-    mensagemTriagem.className = "mensagem";
-    proximoPasso.hidden = true;
-}
-
-// Colore a borda do campo de acordo com o risco escolhido.
-function atualizarCorRisco() {
-    const cores = {
-        verde: "var(--verde)",
-        amarelo: "var(--amarelo)",
-        vermelho: "var(--vermelho)"
-    };
-
-    campoRisco.style.borderColor = cores[campoRisco.value] || "";
-}
-
-campoRisco.addEventListener("change", atualizarCorRisco);
-
-formTriagem.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    const pacienteId = document.getElementById("pacienteId").value.trim();
-    const nome = document.getElementById("nome").value.trim();
-    const sintoma = document.getElementById("sintoma").value.trim();
-    const temperatura = document.getElementById("temperatura").value;
-    const risco = campoRisco.value;
-    const alergia =
-        document.getElementById("alergia").value.trim() || "Não informada";
-    const observacao =
-        document.getElementById("observacao").value.trim();
-
-    if (!pacienteId || !nome || !sintoma || temperatura === "" || !risco) {
-        mostrarMensagem("Preencha todos os campos obrigatórios.", "erro");
-        return;
+    // Monta o cabeçalho e o rodapé padrão do Projeto-Sentinela.
+    if (window.Sentinela && typeof Sentinela.montarLayout === "function") {
+        Sentinela.montarLayout("triagem");
     }
 
-    if (!Number.isInteger(Number(pacienteId)) || Number(pacienteId) < 1) {
-        mostrarMensagem("Informe um ID de paciente válido.", "erro");
-        return;
+    const form = document.getElementById("formTriagem");
+    const mensagem = document.getElementById("mensagem");
+    const btnSalvar = document.getElementById("btnSalvar");
+    const campoRisco = document.getElementById("risco");
+    const proximoPasso = document.getElementById("proximoPasso");
+
+    function mostrarMensagem(texto, tipo) {
+        mensagem.textContent = texto;
+        mensagem.className = "mensagem " + tipo;
     }
 
-    const temperaturaNumero = Number(temperatura);
-
-    if (!Number.isFinite(temperaturaNumero) ||
-        temperaturaNumero < 25 || temperaturaNumero > 45) {
-        mostrarMensagem("Confira a temperatura informada.", "erro");
-        return;
+    function limparMensagem() {
+        mensagem.textContent = "";
+        mensagem.className = "mensagem";
+        proximoPasso.classList.remove("visivel");
     }
 
-    btnSalvar.disabled = true;
-    btnSalvar.textContent = "Salvando...";
-    limparMensagem();
+    function atualizarCorRisco() {
+        const cores = {
+            verde: "#16a34a",
+            amarelo: "#d97706",
+            vermelho: "#dc2626"
+        };
 
-    try {
-        const resultado = await Sentinela.api("/triagem", {
-            method: "POST",
-            body: {
-                pacienteId: Number(pacienteId),
-                nome,
-                sintoma,
-                temperatura: temperaturaNumero,
-                risco,
-                alergia,
-                observacao
-            }
-        });
-
-        // reset() também limpa a mensagem, por isso vem antes de exibi-la.
-        formTriagem.reset();
-        atualizarCorRisco();
-
-        mostrarMensagem(
-            resultado.mensagem || "Triagem registrada com sucesso!",
-            "sucesso"
-        );
-        proximoPasso.hidden = false;
-
-    } catch (erro) {
-        mostrarMensagem(
-            erro.message || "Erro de conexão com o servidor.",
-            "erro"
-        );
-    } finally {
-        btnSalvar.disabled = false;
-        btnSalvar.textContent = "Salvar triagem →";
+        campoRisco.style.borderColor = cores[campoRisco.value] || "";
     }
-});
 
-formTriagem.addEventListener("reset", function () {
-    limparMensagem();
-    setTimeout(atualizarCorRisco, 0);
-});
+    campoRisco.addEventListener("change", atualizarCorRisco);
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        limparMensagem();
+
+        const pacienteId = document.getElementById("pacienteId").value.trim();
+        const nome = document.getElementById("nome").value.trim();
+        const sintoma = document.getElementById("sintoma").value.trim();
+        const temperaturaTexto = document.getElementById("temperatura").value;
+        const risco = campoRisco.value;
+
+        const alergia =
+            document.getElementById("alergia").value.trim() || "Não informada";
+
+        const observacao =
+            document.getElementById("observacao").value.trim();
+
+        if (!pacienteId || !nome || !sintoma || !temperaturaTexto || !risco) {
+            mostrarMensagem(
+                "Preencha todos os campos obrigatórios antes de salvar.",
+                "erro"
+            );
+            return;
+        }
+
+        const temperatura = Number(temperaturaTexto);
+
+        if (!Number.isFinite(temperatura) || temperatura < 25 || temperatura > 45) {
+            mostrarMensagem(
+                "Informe uma temperatura válida entre 25°C e 45°C.",
+                "erro"
+            );
+            return;
+        }
+
+        if (!["verde", "amarelo", "vermelho"].includes(risco)) {
+            mostrarMensagem("Selecione uma classificação de risco válida.", "erro");
+            return;
+        }
+
+        if (!window.Sentinela || typeof Sentinela.api !== "function") {
+            mostrarMensagem(
+                "O arquivo js/app.js não foi carregado corretamente. Verifique a pasta e o caminho do arquivo.",
+                "erro"
+            );
+            return;
+        }
+
+        btnSalvar.disabled = true;
+        btnSalvar.textContent = "Salvando...";
+
+        try {
+            const resultado = await Sentinela.api("/triagem", {
+                method: "POST",
+                body: {
+                    pacienteId,
+                    nome,
+                    sintoma,
+                    temperatura,
+                    risco,
+                    alergia,
+                    observacao
+                }
+            });
+
+            form.reset();
+            atualizarCorRisco();
+
+            mostrarMensagem(
+                resultado.mensagem || "Triagem registrada com sucesso!",
+                "sucesso"
+            );
+
+            proximoPasso.classList.add("visivel");
+
+        } catch (erro) {
+            mostrarMensagem(
+                erro.message || "Não foi possível salvar a triagem. Verifique sua conexão e sua sessão.",
+                "erro"
+            );
+        } finally {
+            btnSalvar.disabled = false;
+            btnSalvar.textContent = "✓ Salvar triagem";
+        }
+    });
+
+    form.addEventListener("reset", function() {
+        limparMensagem();
+        setTimeout(atualizarCorRisco, 0);
+    });
 </script>
 
 </body>
