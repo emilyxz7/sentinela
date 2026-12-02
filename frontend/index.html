@@ -4,42 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Projeto-Sentinela | Sistema de Gestão em Saúde</title>
 
     <style>
-        :root {
-            --azul-escuro: #0c2d48;
-            --azul-principal: #0284c7;
-            --azul-hover: #0369a1;
-            --azul-claro: #e0f2fe;
-            --fundo: #f4f8fc;
-            --branco: #ffffff;
-            --texto: #1e293b;
-            --texto-suave: #64748b;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Segoe UI", Arial, sans-serif;
         }
 
         body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f8fc;
+            color: #17334b;
             min-height: 100vh;
-            background: var(--fundo);
-            color: var(--texto);
         }
 
         header {
-            width: 100%;
-            padding: 20px 7%;
-            background: var(--branco);
+            height: 82px;
+            background: white;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+            padding: 0 4%;
+            box-shadow: 0 2px 12px rgba(0,0,0,.05);
         }
 
         .logo {
@@ -49,251 +37,152 @@
         }
 
         .logo-icon {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--azul-principal);
+            width: 42px;
+            height: 42px;
+            background: #2788c5;
             color: white;
-            border-radius: 14px;
-            font-size: 27px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            font-weight: bold;
         }
 
         .logo h2 {
-            color: var(--azul-escuro);
-            font-size: 21px;
+            font-size: 18px;
         }
 
-        .logo span {
-            display: block;
-            color: var(--texto-suave);
-            font-size: 11px;
+        .logo small {
+            color: #8293a1;
+            font-size: 9px;
             letter-spacing: 1px;
         }
 
-        .btn-entrar {
-            background: var(--azul-principal);
+        .botao {
+            background: #2788c5;
             color: white;
-            padding: 12px 24px;
-            border-radius: 9px;
             text-decoration: none;
-            font-weight: 600;
-            transition: 0.2s;
+            padding: 13px 23px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            transition: .2s;
         }
 
-        .btn-entrar:hover {
-            background: var(--azul-hover);
+        .botao:hover {
+            background: #176b9f;
             transform: translateY(-2px);
         }
 
         main {
-            min-height: calc(100vh - 150px);
+            min-height: calc(100vh - 82px);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 60px 7%;
-        }
-
-        .principal {
-            width: 100%;
-            max-width: 1150px;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            align-items: center;
-            gap: 55px;
+            padding: 50px 7%;
         }
 
         .conteudo {
-            max-width: 650px;
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            align-items: center;
+            gap: 65px;
         }
 
-        .tag {
+        .etiqueta {
             display: inline-block;
-            background: var(--azul-claro);
-            color: var(--azul-hover);
-            padding: 9px 15px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 800;
+            background: #e0f2fe;
+            color: #176b9f;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
             letter-spacing: 1px;
             margin-bottom: 22px;
         }
 
-        .conteudo h1 {
-            color: var(--azul-escuro);
-            font-size: clamp(34px, 5vw, 55px);
-            line-height: 1.13;
-            margin-bottom: 22px;
+        h1 {
+            font-size: 42px;
+            line-height: 1.15;
+            margin-bottom: 20px;
         }
 
-        .conteudo h1 span {
-            color: var(--azul-principal);
+        h1 span {
+            color: #2788c5;
         }
 
-        .conteudo p {
-            color: var(--texto-suave);
-            font-size: 17px;
+        .descricao {
+            color: #718293;
             line-height: 1.8;
-            margin-bottom: 30px;
+            font-size: 14px;
+            margin-bottom: 27px;
         }
 
-        .acoes {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn-principal {
-            display: inline-block;
-            background: var(--azul-principal);
-            color: white;
-            text-decoration: none;
-            padding: 15px 27px;
-            border-radius: 10px;
-            font-weight: 700;
-            transition: 0.2s;
-        }
-
-        .btn-principal:hover {
-            background: var(--azul-hover);
-            transform: translateY(-2px);
-        }
-
-        .texto-seguro {
-            color: var(--texto-suave);
-            font-size: 13px;
+        .aviso {
+            color: #718293;
+            font-size: 11px;
+            margin-left: 12px;
         }
 
         .ilustracao {
-            min-height: 370px;
-            background: linear-gradient(145deg, #075985, #0284c7, #38bdf8);
-            border-radius: 28px;
+            height: 290px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #17618e, #36a9e0);
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-            overflow: hidden;
-            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.2);
+            box-shadow: 0 20px 40px rgba(39,136,197,.18);
         }
 
-        .circulo {
-            position: absolute;
-            width: 280px;
-            height: 280px;
-            border: 2px solid rgba(255,255,255,0.18);
-            border-radius: 50%;
-        }
-
-        .circulo::before {
-            content: "";
-            position: absolute;
-            inset: 30px;
-            border: 2px solid rgba(255,255,255,0.15);
-            border-radius: 50%;
-        }
-
-        .icone-saude {
-            position: relative;
-            width: 170px;
-            height: 170px;
-            border-radius: 35px;
+        .simbolo {
+            width: 130px;
+            height: 130px;
+            border-radius: 25px;
             background: white;
-            color: var(--azul-principal);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            color: #2788c5;
             font-size: 100px;
-            font-weight: 300;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            font-weight: bold;
+            display: grid;
+            place-items: center;
         }
 
-        .info-card {
+        .mensagem {
             position: absolute;
-            bottom: 25px;
-            left: 25px;
-            right: 25px;
-            background: rgba(255,255,255,0.95);
-            padding: 15px;
-            border-radius: 13px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .info-card .check {
-            width: 38px;
-            height: 38px;
-            background: #dcfce7;
-            color: #15803d;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .info-card strong {
-            display: block;
-            color: var(--azul-escuro);
-            font-size: 14px;
-        }
-
-        .info-card small {
-            color: var(--texto-suave);
-        }
-
-        footer {
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
             background: white;
-            border-top: 1px solid #e2e8f0;
-            text-align: center;
-            padding: 20px;
-            color: var(--texto-suave);
-            font-size: 13px;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 12px;
+            color: #17334b;
         }
 
-        @media (max-width: 800px) {
+        @media(max-width: 700px) {
             header {
-                padding: 16px 5%;
+                padding: 0 5%;
             }
 
-            .principal {
+            .conteudo {
                 grid-template-columns: 1fr;
-                gap: 40px;
+                gap: 35px;
             }
 
-            main {
-                padding: 45px 6%;
+            h1 {
+                font-size: 34px;
             }
 
             .ilustracao {
-                min-height: 310px;
+                height: 250px;
             }
 
-            .logo h2 {
-                font-size: 18px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .btn-entrar {
-                padding: 10px 15px;
-                font-size: 13px;
-            }
-
-            .logo-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 22px;
-            }
-
-            .logo span {
-                font-size: 9px;
-            }
-
-            .conteudo p {
-                font-size: 15px;
+            .aviso {
+                display: block;
+                margin: 15px 0 0;
             }
         }
     </style>
@@ -301,99 +190,57 @@
 
 <body>
 
-    <header>
-        <div class="logo">
-            <div class="logo-icon">✚</div>
+<header>
+    <div class="logo">
+        <div class="logo-icon">+</div>
+        <div>
+            <h2>Projeto-Sentinela</h2>
+            <small>SISTEMA DE GESTÃO EM SAÚDE</small>
+        </div>
+    </div>
 
-            <div>
-                <h2>Projeto-Sentinela</h2>
-                <span>SISTEMA DE GESTÃO EM SAÚDE</span>
+    <a href="/login.html" class="botao">Entrar no sistema →</a>
+</header>
+
+<main>
+    <section class="conteudo">
+
+        <div>
+            <span class="etiqueta">GESTÃO INTELIGENTE EM SAÚDE</span>
+
+            <h1>
+                Cuidando de pessoas
+                com <span>mais eficiência.</span>
+            </h1>
+
+            <p class="descricao">
+                Uma plataforma integrada para organizar o atendimento,
+                acompanhar a triagem, gerenciar consultas e facilitar
+                o cuidado com cada paciente.
+            </p>
+
+            <a href="/login.html" class="botao">
+                Acessar plataforma →
+            </a>
+
+            <span class="aviso">
+                Sistema de acesso restrito aos profissionais.
+            </span>
+        </div>
+
+        <div class="ilustracao">
+            <div class="simbolo">+</div>
+
+            <div class="mensagem">
+                <strong>✓ &nbsp; Gestão integrada</strong>
+                <p style="margin-top:5px;color:#718293">
+                    Organização e acompanhamento dos atendimentos
+                </p>
             </div>
         </div>
 
-        <a href="#login" class="btn-entrar">Entrar no sistema →</a>
-    </header>
-
-    <main>
-        <section class="principal">
-
-            <div class="conteudo">
-
-                <span class="tag">GESTÃO INTELIGENTE EM SAÚDE</span>
-
-                <h1>
-                    Cuidando de pessoas com
-                    <span>mais eficiência.</span>
-                </h1>
-
-                <p>
-                    Uma plataforma integrada para organizar o atendimento,
-                    acompanhar a triagem, gerenciar consultas e facilitar
-                    o cuidado com cada paciente.
-                </p>
-
-                <div class="acoes">
-                    <a href="#login" class="btn-principal">
-                        Acessar plataforma →
-                    </a>
-
-                    <span class="texto-seguro">
-                        Sistema de acesso restrito aos profissionais.
-                    </span>
-                </div>
-
-            </div>
-
-            <div class="ilustracao">
-                <div class="circulo"></div>
-
-                <div class="icone-saude">✚</div>
-
-                <div class="info-card">
-                    <div class="check">✓</div>
-                    <div>
-                        <strong>Gestão integrada</strong>
-                        <small>Organização e acompanhamento dos atendimentos</small>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-    </main>
-
-    <footer>
-        © 2026 Projeto-Sentinela — Sistema de Gestão e Atendimento em Saúde.
-    </footer>
-
-    <script>
-        // Verifica se o usuário já possui uma sessão ativa.
-        async function verificarSessao() {
-            try {
-                const resposta = await fetch("/sessao", {
-                    method: "GET",
-                    credentials: "same-origin"
-                });
-
-                if (resposta.ok) {
-                    const dados = await resposta.json();
-
-                    const paginas = {
-                        atendimento: "atendimento.html",
-                        triagem: "triagem.html",
-                        medico: "medico.html"
-                    };
-
-                    if (dados.tipo && paginas[dados.tipo]) {
-                        window.location.replace(paginas[dados.tipo]);
-                    }
-                }
-            } catch (erro) {
-                console.log("Não foi possível verificar a sessão.");
-            }
-        }
-
-        verificarSessao();
-    </script>
+    </section>
+</main>
 
 </body>
 </html>
